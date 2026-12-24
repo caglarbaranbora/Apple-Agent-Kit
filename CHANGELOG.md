@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format is b
 The project uses a single version number (`README.md` and `npx/package.json` share the same version).
 
 ## [Unreleased]
+### Fixed
+- **Redirected Apple citation in the localization domain.** Apple renamed `documentation/technologyoverviews/custom-sf-symbols` to `documentation/technologyoverviews/creating-custom-sf-symbols` ("Creating custom SF Symbols"), which failed the weekly `Links` sweep from 2026-11-23 on. `reference.apple.localization` (1.0.2) and `knowledge.localization.layout-direction-and-rtl-apis` (1.0.3) now cite the new URL, and the Contract's Rule 6 quotation follows the page's current wording ("a person's device language").
 
 ## [2.5.1] - 2026-10-20
 ### Fixed
