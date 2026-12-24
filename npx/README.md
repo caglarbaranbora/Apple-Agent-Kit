@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-PolyForm%20Strict-blue)](https://github.com/caglarbaranbora/Apple-Agent-Kit/blob/main/LICENSE)
 
 Status: Stable
-Version: 2.6.0
+Version: 2.7.0
 
 ## Install
 
@@ -24,6 +24,12 @@ If `claude` isn't found but `codex` is, this installer prints Codex install
 instructions instead of erroring — it never runs `codex` itself, since a
 plugin install there is interactive. Manual steps:
 https://github.com/caglarbaranbora/Apple-Agent-Kit/blob/main/.codex/INSTALL.md
+
+## Other AI tools
+
+Antigravity, Gemini CLI and Copilot CLI install the kit with their own commands, not
+through this package:
+https://github.com/caglarbaranbora/Apple-Agent-Kit#other-ai-tools
 
 ## What you get
 
