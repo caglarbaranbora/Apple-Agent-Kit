@@ -29,7 +29,7 @@ traceable back to the Apple page that justifies each rule.
 ## What it doesn't do (yet)
 
 Tier 1 (needed by nearly every app) and Tier 2 (common but not universal) are fully
-built — 28 domains, from SwiftUI and UIKit to StoreKit, WidgetKit, and App Intents.
+built — 30 domains, from SwiftUI and UIKit to StoreKit, WidgetKit, and App Intents.
 Tier 3 — vertical/niche frameworks like ARKit, HealthKit, GameKit, MapKit, HomeKit —
 is mostly unbuilt; only Photos and Core Location have shipped so far. If your task
 needs one of those, this kit won't have a Skill for it yet. Full build order:
@@ -92,18 +92,19 @@ framework areas:
 - **`accessibility`** — labels, traits, Dynamic Type, VoiceOver, audits. → [SKILL.md](skills/accessibility/SKILL.md)
 - **`app-store-review-guidelines`** — submission compliance: metadata, IAP, privacy, ratings. → [SKILL.md](skills/app-store-review-guidelines/SKILL.md)
 - **`app-store-product-page`** — screenshots, app previews, header and search creative assets. → [SKILL.md](skills/app-store-product-page/SKILL.md)
+- **`age-assurance`** — age range requests, parental consent, significant updates, consent withdrawal. → [SKILL.md](skills/age-assurance/SKILL.md)
 - **`storekit`** — StoreKit 2: purchase, entitlements, subscriptions. → [SKILL.md](skills/storekit/SKILL.md)
 - **`widgetkit`** — declaration, timelines, interactivity, refresh. → [SKILL.md](skills/widgetkit/SKILL.md)
 - **`app-intents`** — intent authoring, entities, App Shortcuts, Siri. → [SKILL.md](skills/app-intents/SKILL.md)
 
-35 Skills total, covering everything from networking and testing to StoreKit and
+36 Skills total, covering everything from networking and testing to StoreKit and
 Core Location. Full catalogue and routing tables: [skills/index.md](skills/index.md).
 
 ## What's New
 
+- 2026-12-24 — **Age assurance landed.** A new `age-assurance` Skill covers the Declared Age Range API, parental consent for significant app updates and consent withdrawal, in time for California's January 1, 2027 change.
 - 2026-12-24 — **App Review Guidelines revision of 2026-10-16 applied (Section 5 excepted).** External payment links corrected, creative asset rules (2.3.14), hidden features (2.5.19) and AI content moderation (1.2). Also new: the age rating declarations due January 12, 2027.
 - 2026-12-24 — Skill descriptions cut to 220 characters each: the kit's always-on cost drops from ~17,400 to ~3,100 tokens per session.
-- 2026-10-15 — **App Store product page assets landed.** A new `app-store-product-page` Skill routes 9 Knowledge Contracts built from Apple's App Store asset best practices and the App Store Connect specifications: screenshot and app preview specs (including iPhone Duo), the new product page header and search result creative assets, In-App Event media, content restrictions, and checkable design guidance. `app-store-review-guidelines` now encodes App Review's "more than half of screenshots show the app in use" rule and guidelines 2.3.8 and 2.3.10. See `CHANGELOG.md` for details.
 
 Only the 3 most recent entries live here — see [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
