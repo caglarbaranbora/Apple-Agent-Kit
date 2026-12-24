@@ -8,6 +8,9 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 ### Added
 - **Eval suite.** 12 cases under `evals/` compare the kit with a no-plugin baseline through `claude plugin eval`. First results: `docs/research/2026-12-eval-baseline.md`.
 - **Maintenance agents.** `.claude/agents/` defines `apple-watcher`, `contract-author` and `contract-reviewer` for work on this repository. They are not part of the plugin.
+- **Age rating questionnaire.** New `age-rating-questionnaire` Contract (guideline 2.3.6): the Shared Location and Dating and Relationships declarations that every app must complete by January 12, 2027, the 18+ minimum for dating, and Brazil's A16 and A18 ratings.
+- **App Review Guidelines revision of 2026-10-16.** Guideline 2.3.14 (creative assets) in `asset-content-restrictions` and `creative-assets`; 2.5.19 (hidden features, including hiding them in the binary) in `description-accuracy`; AI content creation apps and nonconsensual intimate imagery (1.2) in `user-generated-content-moderation`. The new Section 5 text on human trafficking and child exploitation is not covered: it gives an agent no implementation rule.
+- **Two eval cases** for facts newer than most models: `age-rating-shared-location` and `creative-asset-discount`.
 
 ### Changed
 - **Shorter Skill descriptions.** All 36 descriptions are rewritten to at most 220 characters (7,197 in total, down from about 44,000), because every description loads into every session. API names that were only in a description moved to `skills/index.md`. `skill-spec.md` (1.1.0) states the rule and `validate_artifact.py` enforces it. The always-on cost drops from ~17,400 to ~3,100 tokens, and the eval suite costs 25% less with the kit at the same score.
@@ -16,6 +19,9 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 
 ### Fixed
 - **Descriptions cut short or invalid in YAML.** An unquoted ` #` hid most of the `tipkit` and `swiftdata` descriptions, and an unquoted `: ` made the `combine` and `testing` frontmatter invalid. The validator now rejects both.
+- **External payment links.** `external-payment-links` said the United States storefront needs an entitlement and every other storefront forbids links. Guideline 3.1.1(a) asks for no entitlement in the United States, allows an entitlement-bound link on the storefronts that offer one, and forbids links on the rest.
+- **App Store asset specifications.** Product page header images are .png only, the universal asset is the 5244 x 2950 one, and In-App Event videos run 5–30 seconds, not 15–30. The ban on alpha channels no longer extends to In-App Event images, where Apple does not state it.
+- **Kids Category wording.** `metadata-age-rating` now covers any term like "For Kids" or "For Children", as guideline 2.3.8 does, not only those two phrases.
 
 ## [2.5.1] - 2026-10-20
 ### Fixed

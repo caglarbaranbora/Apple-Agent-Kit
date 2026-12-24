@@ -1,6 +1,6 @@
 # Metadata Age Rating
 
-Status: Approved Version: 1.0.0
+Status: Approved Version: 1.1.0
 
 ## Metadata
 
@@ -8,10 +8,10 @@ Status: Approved Version: 1.0.0
 id: knowledge.app-store-review-guidelines.metadata-age-rating
 artifact_type: knowledge
 title: Metadata Age Rating
-version: 1.0.0
+version: 1.1.0
 status: Approved
 owner: Apple Agent Kit
-summary: Defines guideline 2.3.8 -- app and in-app purchase icons, screenshots, and previews must suit a 4+ audience whatever the app's rating, violent games choose non-graphic images and "For Kids"/"For Children" is reserved for the Kids Category.
+summary: Defines guideline 2.3.8 -- app and in-app purchase icons, screenshots, and previews must suit a 4+ audience whatever the app's rating, violent games choose non-graphic images and terms like "For Kids" and "For Children" are reserved for the Kids Category.
 domain: App Store Review Guidelines
 tags:
   - app-store-review-guidelines
@@ -22,8 +22,9 @@ references:
 depends_on: []
 related:
   - knowledge.app-store-review-guidelines.screenshots-accuracy
+  - knowledge.app-store-review-guidelines.age-rating-questionnaire
   - knowledge.app-store-product-page.asset-content-restrictions
-last_updated: 2026-10-15
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -37,13 +38,13 @@ audience, so its imagery is held to a 4+ rating even when the app is not.
 
 -   4+ suitability of app and in-app purchase icons, screenshots, previews
 -   Violent games' metadata imagery
--   "For Kids" / "For Children" wording
+-   Terms like "For Kids" and "For Children"
 
 ### Excluded
 
 -   Creative assets and the asset page's objectionable-content list — see
     `asset-content-restrictions`
--   The app's own age rating questionnaire — not covered
+-   The app's own age rating questionnaire — see `age-rating-questionnaire`
 -   2.3.8's app name and icon similarity sentence — not covered
 
 ## Rules
@@ -51,8 +52,8 @@ audience, so its imagery is held to a 4+ rating even when the app is not.
 ### Rule 1
 
 Agents MUST keep app and in-app purchase icons, screenshots, and previews
-suitable for a 4+ age rating, even when the app is rated higher. Metadata
-should "adhere to a 4+ age rating even if your app is rated higher."
+suitable for a 4+ age rating, even when the app is rated higher. They
+must "adhere to a 4+ age rating even if your app is rated higher."
 
 ### Rule 2
 
@@ -61,9 +62,10 @@ Agents MUST, for a game that includes violence, choose metadata images that
 
 ### Rule 3
 
-Agents MUST NOT use "For Kids" or "For Children" in app metadata unless the
-app is in the Kids Category; those terms are "reserved in the App Store for the
-Kids Category."
+Agents MUST NOT use "terms like “For Kids” and “For Children”" in app metadata
+unless the app is in the Kids Category. The two phrases are examples, so close
+variants count too; such terms are "reserved in the App Store for the Kids
+Category."
 
 ## Compliant Example
 
