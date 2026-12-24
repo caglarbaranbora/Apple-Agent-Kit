@@ -7,7 +7,14 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 ## [Unreleased]
 
 ### Added
+- **StoreKit: the 2026 subscription features.** Four Contracts: `group-purchases` (seats, tier totals, invitations), `group-access-and-seat-changes` (invited members, organization assignees, refunds), `subscription-bundles-and-suites`, and `monthly-commitment-plans` (12-month commitment). Four eval cases. Retention messaging is excluded; scope: ADR-0004.
 - **README: how to install in OpenCode and Cursor.** Both read a clone in `~/.agents/skills/`. OpenCode was tested; Cursor was not, because it needs an account.
+
+### Fixed
+- **StoreKit: wrong rules for subscription status.** `subscription-status-and-renewal-info` told agents to read the next product from `currentProductID`; it is `autoRenewPreference`. It also left access during a billing grace period to app policy, although Apple says the customer is entitled to service, did not say to check every status in the group, and its example did not compile.
+
+### Changed
+- **README.** "What's New" replaces "What it doesn't do (yet)" near the top and names the release for each entry.
 
 ## [2.7.0] - 2026-12-24
 

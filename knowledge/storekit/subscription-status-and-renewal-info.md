@@ -1,6 +1,7 @@
 # Subscription Status and Renewal Info
 
-Status: Approved Version: 1.0.0
+Status: Approved
+Version: 1.1.0
 
 ## Metadata
 
@@ -8,7 +9,7 @@ Status: Approved Version: 1.0.0
 id: knowledge.storekit.subscription-status-and-renewal-info
 artifact_type: knowledge
 title: Subscription Status and Renewal Info
-version: 1.0.0
+version: 1.1.0
 status: Approved
 owner: Apple Agent Kit
 summary: Defines reading Product.SubscriptionInfo.Status and RenewalInfo, branching on renewalState (.subscribed/.expired/.inBillingRetryPeriod/.inGracePeriod/.revoked), and same-subscription-group upgrade/downgrade behavior.
@@ -20,15 +21,18 @@ tags:
   - renewal
 references:
   - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/status-swift.struct
+  - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/status-swift.property
   - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalinfo
+  - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalinfo/autorenewpreference
   - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate
+  - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate/ingraceperiod
   - https://developer.apple.com/documentation/storekit/product/subscriptioninfo/grouplevel
 depends_on:
   - knowledge.storekit.transaction-verification-and-entitlements
 related:
   - knowledge.storekit.product-loading-and-purchase
   - knowledge.storekit.transaction-updates-and-restoring-purchases
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -45,7 +49,7 @@ layer built on top of the generic transaction/entitlement rules.
 
 -   Reading `Product.SubscriptionInfo.Status` (`state`, `renewalInfo`, `transaction`)
 -   Branching on `Product.SubscriptionInfo.RenewalState`: `.subscribed`, `.expired`, `.inBillingRetryPeriod`, `.inGracePeriod`, `.revoked`
--   Reading `RenewalInfo` fields relevant to upgrade/downgrade (`currentProductID`, `willAutoRenew`)
+-   Reading `RenewalInfo` fields relevant to upgrade/downgrade (`currentProductID`, `autoRenewPreference`, `willAutoRenew`)
 -   Same-subscription-group upgrade/downgrade/crossgrade behavior via `groupLevel`
 
 ### Excluded
@@ -68,38 +72,39 @@ value (obtained from `product.subscription.status` or
 `transaction` properties are each a `VerificationResult` that MUST be
 verified using the same `.verified`/`.unverified` check as any other
 transaction (see `transaction-verification-and-entitlements`) before
-being trusted.
+being trusted. Both return an array for the subscription group. Agents
+MUST check every element and grant access when any of them is active: a
+customer who upgraded into a bundle has one `.revoked` status and one
+`.subscribed` status.
 
 ### Rule 2
 
 Agents MUST branch on all five `Product.SubscriptionInfo.RenewalState`
-cases and MUST NOT treat any state other than `.subscribed` as active
-paid access: `.subscribed`, `.expired`, `.inBillingRetryPeriod`,
-`.inGracePeriod`, `.revoked`. `.inBillingRetryPeriod` and
-`.inGracePeriod` both represent a renewal payment problem the system is
-still trying to resolve — an agent MAY choose to keep entitlement active
-during a grace period per its own product policy, but MUST NOT conflate
-either state with `.subscribed` when reporting subscription health.
+cases: `.subscribed`, `.expired`, `.inBillingRetryPeriod`,
+`.inGracePeriod`, `.revoked`. `.subscribed` and `.inGracePeriod` grant
+access; per Apple's documentation, a subscription in a grace period "is
+entitled to service." The other three do not. Both billing states mean a
+renewal payment failed, so agents MUST NOT report either as a healthy
+`.subscribed`.
 
 ### Rule 3
 
-Agents MUST use the verified `RenewalInfo`'s `willAutoRenew` and
-`currentProductID` to determine what a subscriber will actually be
-billed for next — `currentProductID` reflects an already-applied
-downgrade/crossgrade scheduled for the next renewal, which can differ
-from the product identifier of the currently active transaction.
+Agents MUST use the verified `RenewalInfo`'s `autoRenewPreference` for
+the product that renews next, and MUST NOT use `currentProductID` for it:
+that is the product "the customer is subscribed to" now. After a
+downgrade the two differ until the renewal date. `autoRenewPreference` is
+`nil` when the subscription will not renew.
 
 ### Rule 4
 
-Agents MUST treat multiple auto-renewable subscriptions within the same
-subscription group as mutually exclusive for a given user — a customer
-holds at most one active subscription per group at a time. Per Apple's
+Agents MUST treat subscriptions in one group as mutually exclusive
+purchases: a customer buys at most one per group at a time. Per Apple's
 documentation on `groupLevel`, "ranking your subscriptions determines
 the upgrade, downgrade, and crossgrade paths available," where a lower
 `groupLevel` value represents a higher level of service; moving to a
 lower `groupLevel` value is an upgrade, and moving to a higher one is a
-downgrade. Agents MUST NOT assume a user can hold simultaneous active
-entitlements to two products in the same group.
+downgrade. Family Sharing can still add a second active status; then
+provide "the highest level of service", the lowest `groupLevel`.
 
 ## Compliant Example
 
@@ -107,15 +112,15 @@ entitlements to two products in the same group.
 func isActivelySubscribed(_ status: Product.SubscriptionInfo.Status) -> Bool {
     switch status.state {
     case .subscribed, .inGracePeriod:
-        return true // Grace period treated as active per this app's policy.
+        return true // Apple: a grace period is entitled to service.
     case .expired, .inBillingRetryPeriod, .revoked:
         return false
-    @unknown default:
+    default: // RenewalState is a struct, so a default case is required.
         return false
     }
 }
 ```
-Branches on every `RenewalState` case explicitly, with `.inGracePeriod` handled as a distinct, deliberate policy choice rather than conflated with `.subscribed`. (Rules 2)
+Branches on every `RenewalState` case and grants access in the two entitled states. Call it for every status: `statuses.contains(where: isActivelySubscribed)`. (Rules 1, 2)
 
 ## Non-Compliant Example
 
@@ -135,6 +140,9 @@ Treats every state except `.expired` as active, silently granting access during 
 ## References
 
 -   [Apple Developer — Product.SubscriptionInfo.Status](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/status-swift.struct)
+-   [Apple Developer — Product.SubscriptionInfo.status](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/status-swift.property)
 -   [Apple Developer — Product.SubscriptionInfo.RenewalInfo](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalinfo)
+-   [Apple Developer — RenewalInfo.autoRenewPreference](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalinfo/autorenewpreference)
+-   [Apple Developer — RenewalState.inGracePeriod](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate/ingraceperiod)
 -   [Apple Developer — Product.SubscriptionInfo.RenewalState](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate)
 -   [Apple Developer — Product.SubscriptionInfo.groupLevel](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/grouplevel)
