@@ -131,6 +131,29 @@ their times are not comparable with the runs above.
 - The two new cases were chosen because the kit had just been given these facts. They show
   that new content reaches the answer, not how often users ask about it.
 
+## Age assurance domain, four cases
+
+Same day and model, on the branch that adds the `age-assurance` domain. Three new cases,
+and `age-rating-shared-location` to check that the new Skill does not take over the age
+rating questionnaire. 24 runs, no errored runs, $1.30, run as four processes at once.
+
+| Case | With the kit | Without | Cost per run, with / without (USD) |
+|---|---|---|---|
+| `age-assurance-california` (new) | 3/3 | 0/3 | 0.061 / 0.033 |
+| `age-range-confirmed-value` (new) | 3/3 | 0/3 | 0.064 / 0.045 |
+| `age-features-macos` (new) | 3/3 | 3/3 | 0.084 / 0.047 |
+| `age-rating-shared-location` | 3/3 | 0/3 | 0.065 / 0.034 |
+
+- The expected Skill and Contract loaded in all 12 runs with the kit.
+- `age-assurance-california`: without the kit the model knew January 1, 2027 from the law,
+  but not the iOS version Apple asks for.
+- `age-range-confirmed-value`: without the kit the model suggested `checkedByOtherMethod`,
+  a deprecated case, and said that it was not sure.
+- `age-features-macos`: the model reached the right answer from memory. The kit added
+  Apple's own statement, not a different outcome.
+- `age-rating-shared-location` still reads the questionnaire Contract, but the new Skill can
+  load next to the right one, which costs an extra call.
+
 ## Limits
 
 - In the original suite, ten of eleven positive cases score 1.0 without the kit, so they cannot show an
