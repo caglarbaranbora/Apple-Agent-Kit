@@ -101,9 +101,9 @@ Core Location. Full catalogue and routing tables: [skills/index.md](skills/index
 
 ## What's New
 
+- 2026-12-24 — Skill descriptions cut to 220 characters each: the kit's always-on cost drops from ~17,400 to ~3,100 tokens per session.
 - 2026-10-15 — **App Store product page assets landed.** A new `app-store-product-page` Skill routes 9 Knowledge Contracts built from Apple's App Store asset best practices and the App Store Connect specifications: screenshot and app preview specs (including iPhone Duo), the new product page header and search result creative assets, In-App Event media, content restrictions, and checkable design guidance. `app-store-review-guidelines` now encodes App Review's "more than half of screenshots show the app in use" rule and guidelines 2.3.8 and 2.3.10. See `CHANGELOG.md` for details.
 - 2026-09-10 — **Architecture Decision Records landed.** A new, fully validated sixth artifact type, `adr` (`docs/adr/`), records *why* a domain's scope was set where it was — separately from `docs/architecture/domain-map.md`, which records only *what* the current scope is. `ADR-0001` (`style-guide`) is the first real instance; migrating the rest of `domain-map.md`'s scope history is a follow-up. Also in this release: `branding`/`layout` Knowledge Contract staleness fixes. See `CHANGELOG.md` for details.
-- 2026-09-10 — **Designing for iPhone Duo support landed.** Apple published a new HIG Foundations page for its iPhone Duo (foldable) launch on 2026-09-09; `human-interface-guidelines` now routes 3 new Knowledge Contracts for it — device anatomy/poses/reserved regions, dynamic layouts (split views, arrangement views), and vertical-axis toolbar/tab bar controls. See `CHANGELOG.md` for details.
 
 Only the 3 most recent entries live here — see [CHANGELOG.md](CHANGELOG.md) for the full release history.
 

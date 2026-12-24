@@ -1,7 +1,7 @@
 # Skill Specification
 
 Status: Approved
-Version: 1.0.0
+Version: 1.1.0
 
 ## Purpose
 
@@ -56,6 +56,19 @@ Common base: `id`, `artifact_type`, `title`, `version`, `status`, `last_updated`
 Skill extension: `domain`, `name`, `description`, `routes`, `related`
 
 `artifact_type` is `skill`.
+
+### Description
+
+Every description is loaded into every session, whether or not the Skill runs, and
+it is what the agent matches a task against.
+
+- It MUST NOT exceed 220 characters. Claude Code gives all descriptions together 1%
+  of the context window and drops the ones past that.
+- It MUST start with the subject, then `Use when` with the tasks and the few API names
+  that tell this Skill from its neighbours. Full API lists belong in `## Routing` and
+  `skills/index.md`.
+- It MUST be quoted if it contains ` #` or `: `. YAML reads the first as a comment and
+  rejects the second in a plain value.
 
 ## Required Sections
 
@@ -125,6 +138,8 @@ never raise this limit.
 ## Routing Rules
 
 - Routing must be explicit.
+- Contract paths are written from the Skill's own directory, as
+  `../../knowledge/<domain>/`. The agent's working directory is the user's project.
 - Routing order must be deterministic.
 - All routed artifacts must exist.
 - Missing artifacts must stop execution and be reported.

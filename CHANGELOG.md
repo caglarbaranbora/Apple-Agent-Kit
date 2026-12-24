@@ -8,8 +8,14 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 ### Added
 - **Eval suite.** 12 cases under `evals/` compare the kit with a no-plugin baseline through `claude plugin eval`. First results: `docs/research/2026-12-eval-baseline.md`.
 
+### Changed
+- **Shorter Skill descriptions.** All 36 descriptions are rewritten to at most 220 characters (7,197 in total, down from about 44,000), because every description loads into every session. API names that were only in a description moved to `skills/index.md`. `skill-spec.md` (1.1.0) states the rule and `validate_artifact.py` enforces it. The always-on cost drops from ~17,400 to ~3,100 tokens, and the eval suite costs 25% less with the kit at the same score.
+- **Contract paths resolve from the Skill's directory.** `## Routing` now says `../../knowledge/<domain>/` instead of `knowledge/<domain>/`, which did not resolve in a user's project.
+- **Startup no longer reads `README.md`.** `AGENTS.md` and the `apple-agent-kit` entry Skill go straight to `skills/index.md`.
+
 ### Fixed
 - **Redirected Apple citation in the localization domain.** Apple renamed `documentation/technologyoverviews/custom-sf-symbols` to `documentation/technologyoverviews/creating-custom-sf-symbols` ("Creating custom SF Symbols"), which failed the weekly `Links` sweep from 2026-11-23 on. `reference.apple.localization` (1.0.2) and `knowledge.localization.layout-direction-and-rtl-apis` (1.0.3) now cite the new URL, and the Contract's Rule 6 quotation follows the page's current wording ("a person's device language").
+- **Descriptions cut short or invalid in YAML.** An unquoted ` #` hid most of the `tipkit` and `swiftdata` descriptions, and an unquoted `: ` made the `combine` and `testing` frontmatter invalid. The validator now rejects both.
 
 ## [2.5.1] - 2026-10-20
 ### Fixed

@@ -1,9 +1,9 @@
 ---
 name: human-interface-guidelines
-description: Route Human Interface Guidelines (Foundations) design tasks to the correct Knowledge Contracts — layout, color, typography, dark mode, materials, motion, app icons, interface icons, images, branding, accessibility design, inclusion, privacy-design permission UI, SF Symbols usage, right-to-left support, and designing for iPhone Duo (foldable device). Use when designing or reviewing iOS/iPadOS UI, choosing colors or fonts, laying out a screen, picking icons or symbols, supporting Dark Mode or RTL, designing permission-request flows (design pattern, not the wording itself — see style-guide for wording), or adapting a screen for iPhone Duo's dual displays. Triggers on HIG, human interface guidelines, layout, color, dark mode, typography, materials, Liquid Glass, motion, animation, app icon, interface icon, SF Symbols, branding, accent color, accessibility design, inclusive design, RTL, right-to-left, permission prompt design, safe area, Dynamic Type, image asset, inclusive design, iPhone Duo, foldable, dual display, device poses, reserved regions, arrangement view, vertical toolbar, vertical tab bar.
+description: Human Interface Guidelines foundations. Use when designing or reviewing iOS layout, color, typography, Dark Mode, Liquid Glass materials, motion, app icons, branding, right-to-left design or iPhone Duo screens.
 id: skill.human-interface-guidelines.foundations
 title: Human Interface Guidelines — Foundations
-version: 1.1.0
+version: 1.1.1
 status: Approved
 artifact_type: skill
 domain: Human Interface Guidelines
@@ -12,7 +12,7 @@ related:
   - skill.style-guide.writing
   - skill.human-interface-guidelines.components
   - skill.human-interface-guidelines.patterns
-last_updated: 2026-09-10
+last_updated: 2026-12-24
 ---
 
 # Human Interface Guidelines — Foundations Skill
@@ -25,7 +25,7 @@ Interface Guidelines Foundations Knowledge Contracts.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/human-interface-guidelines/.
+`../../knowledge/human-interface-guidelines/`, from this file's directory.
 
 -   Visual identity, iconography assets -> branding.md, app-icons.md, icons.md, images.md
 -   Color & appearance -> color.md, dark-mode.md

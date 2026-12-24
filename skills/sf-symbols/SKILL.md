@@ -1,9 +1,9 @@
 ---
 name: sf-symbols
-description: Route SF Symbols API implementation tasks to the correct Knowledge Contracts — symbol basics (Image(systemName:)/UIImage(systemName:)), rendering modes, symbol variants, variable value symbols, weight/scale, color/tinting mechanics, custom symbol usage, and UIKit SymbolConfiguration composition. Use when writing or reviewing code that renders, styles, or configures an SF Symbol in SwiftUI or UIKit. v1 excludes symbol effects/animations (SymbolEffect) and Symbol Composer/custom symbol authoring. Design-level symbol selection (which symbol, which color, as a design decision) is out of scope here — see the human-interface-guidelines skill. Triggers on SF Symbols, Image(systemName:), UIImage(systemName:), symbolRenderingMode, SymbolVariants, variableValue, imageScale, fontWeight on a symbol, SymbolConfiguration, preferredSymbolConfiguration, withConfiguration, hierarchical rendering, palette rendering, multicolor rendering.
+description: SF Symbols API rules. Use when showing or styling a symbol with Image(systemName:) or UIImage(systemName:), including rendering modes, variants, variable values, weight, scale, tint, custom symbols, SymbolConfiguration.
 id: skill.sf-symbols.foundations
 title: SF Symbols — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: SF Symbols
@@ -12,7 +12,7 @@ related:
   - skill.human-interface-guidelines.foundations
   - skill.swiftui.foundations
   - skill.uikit.foundations
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # SF Symbols — Foundations Skill
@@ -28,7 +28,7 @@ SwiftUI and UIKit.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/sf-symbols/.
+`../../knowledge/sf-symbols/`, from this file's directory.
 
 -   Usage -> symbol-basics.md, custom-symbol-usage.md
 -   Rendering -> rendering-modes.md, symbol-variants.md, variable-value-symbols.md, symbol-weight-and-scale.md, symbol-color-and-tinting.md

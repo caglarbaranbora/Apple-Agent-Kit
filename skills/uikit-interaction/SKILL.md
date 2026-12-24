@@ -1,9 +1,9 @@
 ---
 name: uikit-interaction
-description: Route UIKit interaction, animation, transition, and SwiftUI-interop implementation tasks to the correct Knowledge Contracts — gesture recognizers and their coordination, Core Animation layers, UIView and property-animator animation, custom and interactive view controller transitions, and the UIViewRepresentable/UIHostingController boundary. Use when writing or reviewing code that adds a gesture to a UIKit view, animates a view or layer, replaces a modal presentation's animation, drives a dismissal from a pan, wraps a UIKit view for SwiftUI, or embeds a SwiftUI view in a UIKit screen. Screen scaffolding (lifecycle, Auto Layout, navigation, diffable lists) is out of scope here — see the uikit skill. Triggers on UIGestureRecognizer, UIPanGestureRecognizer, UITapGestureRecognizer, addGestureRecognizer, UIGestureRecognizerDelegate, shouldRecognizeSimultaneouslyWith, require(toFail:), CALayer, CABasicAnimation, presentation layer, isRemovedOnCompletion, fillMode, UIView.animate, UIViewPropertyAnimator, startAnimation, layoutIfNeeded, UIViewControllerAnimatedTransitioning, UIViewControllerTransitioningDelegate, transitioningDelegate, containerView, completeTransition, UIPercentDrivenInteractiveTransition, interactionControllerForDismissal, UIViewRepresentable, UIViewControllerRepresentable, makeCoordinator, updateUIView, UIHostingController, rootView, sizingOptions, safeAreaRegions.
+description: UIKit gestures, animation and SwiftUI interop. Use when working with UIGestureRecognizer, CALayer, UIView.animate, custom or interactive transitions, UIViewRepresentable or UIHostingController.
 id: skill.uikit.interaction
 title: UIKit — Interaction (Gestures, Animation, Transitions, Interop)
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: UIKit
@@ -12,7 +12,7 @@ related:
   - skill.uikit.foundations
   - skill.swiftui.foundations
   - skill.swiftui.interaction
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # UIKit — Interaction Skill
@@ -27,7 +27,7 @@ Contracts.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/uikit/.
+`../../knowledge/uikit/`, from this file's directory.
 
 -   Touch -> gesture-recognizers.md (attaching, state, coordinate spaces), gesture-recognizer-coordination.md (delegate, simultaneous recognition, require(toFail:))
 -   Animation -> uiview-animation.md (UIView.animate, UIViewPropertyAnimator, animating constraints), core-animation-layers.md (CALayer, CABasicAnimation, presentation vs model layer)

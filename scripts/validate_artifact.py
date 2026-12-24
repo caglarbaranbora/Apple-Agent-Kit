@@ -21,6 +21,12 @@ STATUSES = ["Draft", "Approved", "Deprecated", "Archived"]
 
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
+# Every description is loaded into every session, whether or not the Skill runs.
+# Claude Code gives the whole listing 1% of the context window and drops
+# descriptions past that, so 36 Skills at this cap (7,920 characters) are what
+# fits a 200,000-token window. See docs/specifications/skill-spec.md.
+DESCRIPTION_CAP = 220
+
 LINE_CAPS = {"knowledge": 150, "skill": 80, "reference": 98, "workflow": 80, "adr": 150}
 
 # Where each type lives, for the "artifact_type agrees with its location" check.
@@ -124,6 +130,9 @@ def validate_text(text, artifact_type):
         if not re.search(rf"^{field}:", block, re.MULTILINE):
             errors.append(f"missing required metadata field: {field}")
 
+    if artifact_type in ("skill", "entry"):
+        errors.extend(description_errors(scalar(block, "description")))
+
     declared_type = scalar(block, "artifact_type")
     if declared_type is not None and declared_type != artifact_type:
         errors.append(
@@ -200,6 +209,35 @@ def scalar(block, field):
     if not match:
         return None
     return match.group(1).strip() or None
+
+
+def description_errors(raw):
+    """A description the skill loader reads whole, and short enough to be listed.
+
+    Checked on the raw line rather than through a YAML parser: the validators use
+    only the standard library, and both failures are about what an unquoted
+    scalar may hold.
+    """
+    if raw is None:
+        return []  # already reported as a missing field
+    errors = []
+    quoted = len(raw) >= 2 and raw[0] in "'\"" and raw[-1] == raw[0]
+    text = raw[1:-1] if quoted else raw
+    if not quoted and " #" in raw:
+        errors.append(
+            "description has an unquoted ` #`: YAML starts a comment there and "
+            "drops the rest. Quote the value"
+        )
+    if not quoted and ": " in raw:
+        errors.append(
+            "description has an unquoted `: `, which is not valid YAML in a "
+            "plain value. Quote the value"
+        )
+    if len(text) > DESCRIPTION_CAP:
+        errors.append(
+            f"description exceeds the cap: {len(text)} > {DESCRIPTION_CAP} characters"
+        )
+    return errors
 
 
 def validate_file(path, artifact_type):

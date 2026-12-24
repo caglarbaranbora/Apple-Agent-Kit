@@ -1,15 +1,15 @@
 ---
 name: passkit
-description: Route PassKit implementation tasks to the correct Knowledge Contracts -- pass library querying/adding, .pkpass/pass.json content and required fields, the add-to-Wallet UI flow, pass updates and the app-vs-server push boundary, and Apple Pay payment requests plus authorization/result handling. Use when calling PKPassLibrary.isPassLibraryAvailable()/containsPass(_:)/passes()/passes(of:)/addPasses(_:withCompletionHandler:), authoring pass.json (formatVersion/passTypeIdentifier/serialNumber/teamIdentifier/organizationName/description, boardingPass/coupon/eventTicket/storeCard/generic, PassFields, barcodes, locations/relevantDates), inspecting a pass with PKPass(data:), presenting AddPassToWalletButton/PKAddPassesViewController/PKAddPassButton, wiring webServiceURL/authenticationToken, or building/presenting Apple Pay with PKPaymentRequest, PKPaymentAuthorizationController/PKPaymentAuthorizationViewController, PayWithApplePayButton/PKPaymentButton, PKPaymentAuthorizationControllerDelegate, PKPayment/PKPaymentToken, or PKPaymentAuthorizationResult. v1 is app-side Wallet-pass and Apple Pay Swift API only -- no server-side pass signing/certificate/Pass Type ID setup, no PKAddSecureElementPassViewController/NFC/secure-element passes, no PKPassPersonalization, and no Apple Pay server-side merchant validation/token decryption/payment-processor integration. Triggers on PassKit, PKPassLibrary, PKPass, pass.json, Wallet pass, AddPassToWalletButton, PKAddPassesViewController, PKAddPassButton, webServiceURL, PKPaymentRequest, PKPaymentAuthorizationController, PKPaymentAuthorizationViewController, PayWithApplePayButton, PKPaymentButton, PKPayment, PKPaymentToken, Apple Pay.
+description: PassKit rules. Use when adding Wallet passes (PKPass, pass.json, PKAddPassesViewController), updating passes, or taking Apple Pay payments with PKPaymentRequest and PKPaymentAuthorizationController.
 id: skill.passkit.foundations
 title: PassKit — Foundations
-version: 1.0.1
+version: 1.0.2
 status: Approved
 artifact_type: skill
 domain: PassKit
 routes: [knowledge.passkit.pass-library-and-authorization, knowledge.passkit.pass-content-and-required-fields, knowledge.passkit.adding-passes-ui, knowledge.passkit.pass-updates-and-push-registration, knowledge.passkit.apple-pay-payment-request, knowledge.passkit.apple-pay-authorization-and-result-handling]
 related: []
-last_updated: 2026-08-23
+last_updated: 2026-12-24
 ---
 
 # PassKit — Foundations Skill
@@ -27,7 +27,7 @@ server-side merchant validation or token decryption.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/passkit/.
+`../../knowledge/passkit/`, from this file's directory.
 
 -   Calling `PKPassLibrary.isPassLibraryAvailable()`/`containsPass(_:)`/`passes()`/`passes(of:)`; adding held passes with `addPasses(_:withCompletionHandler:)`; or asking why there's no EventKit-style permission gate -> pass-library-and-authorization.md
 -   Authoring or validating `pass.json` (`formatVersion`/`passTypeIdentifier`/`serialNumber`/`teamIdentifier`/`organizationName`/`description`, the `boardingPass`/`coupon`/`eventTicket`/`storeCard`/`generic` style keys, `PassFields` groups, `barcodes`, `locations`/`relevantDates`); or inspecting a pass with `PKPass(data:)` -> pass-content-and-required-fields.md

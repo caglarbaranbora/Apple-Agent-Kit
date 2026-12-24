@@ -1,15 +1,15 @@
 ---
 name: combine
-description: Route Combine implementation tasks to the correct Knowledge Contracts -- the Publisher/Subscriber protocol pair, sink(receiveCompletion:receiveValue:)/sink(receiveValue:) and retaining the returned AnyCancellable; @Published/ObservableObject and the synthesized objectWillChange publisher; PassthroughSubject vs. CurrentValueSubject with send(_:)/send(completion:); the operators map/filter/removeDuplicates/debounce(for:scheduler:)/combineLatest/merge/zip; and assign(to:on:)/assign(to:) with their retain-cycle risk plus .store(in:). Use when writing publisher.sink { ... }, .sink(receiveCompletion:receiveValue:), var cancellable: AnyCancellable, .store(in: &cancellables), @Published var name: Type, class Foo: ObservableObject, objectWillChange, $propertyName, PassthroughSubject<Output, Failure>(), CurrentValueSubject<Output, Failure>(initialValue), subject.send(_:), subject.send(completion:), .map { }, .filter { }, .removeDuplicates(), .debounce(for:scheduler:), .combineLatest(_:), .merge(with:), .zip(_:), .assign(to:on:), or .assign(to: &$property). v1 is Combine only -- no async/await interop (Publisher.values, AsyncPublisher), no custom Publisher/Subscriber conformances, no backpressure/Subscribers.Demand, no SwiftData/Core Data interop, and Timer.publish/NotificationCenter.publisher are usable only as examples inside other contracts, not their own contract. Triggers on Combine, Publisher, Subscriber, AnyCancellable, @Published, ObservableObject, objectWillChange, PassthroughSubject, CurrentValueSubject, sink, assign, store(in:), combineLatest, debounce, removeDuplicates.
+description: Combine rules. Use when writing or debugging publishers, sink, assign, AnyCancellable, @Published, PassthroughSubject, CurrentValueSubject or operators, including retain cycles and lost subscriptions.
 id: skill.combine.foundations
 title: Combine — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: Combine
 routes: [knowledge.combine.publishers-and-subscribers, knowledge.combine.published-and-observableobject, knowledge.combine.subjects, knowledge.combine.operators-transforming-and-combining, knowledge.combine.assign-and-memory-management]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # Combine — Foundations Skill
@@ -27,7 +27,7 @@ backpressure, or SwiftData/Core Data interop.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/combine/.
+`../../knowledge/combine/`, from this file's directory.
 
 -   Subscribing with `sink(receiveCompletion:receiveValue:)` or
     `sink(receiveValue:)`; asking whether `Failure == Never` applies;

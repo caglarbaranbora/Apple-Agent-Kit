@@ -1,15 +1,15 @@
 ---
 name: authenticationservices
-description: Route Sign in with Apple implementation tasks to the correct Knowledge Contracts -- building the authorization request and reading the resulting credential, nonce generation and identity-token/authorization-code handling, credential-state checks and revocation reactions, and session persistence and sign-out. Use when calling ASAuthorizationAppleIDProvider, createRequest(), ASAuthorizationController, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding, ASAuthorizationAppleIDCredential, ASAuthorizationError, getCredentialState(forUserID:), ASAuthorizationAppleIDProvider.CredentialState, or credentialRevokedNotification. v1 is Sign in with Apple only -- no Password AutoFill/credential-provider extensions, no Passkeys/WebAuthn, no server-side JWT verification. Triggers on Sign in with Apple, AuthenticationServices, ASAuthorizationAppleIDProvider, ASAuthorizationAppleIDRequest, ASAuthorizationController, ASAuthorizationAppleIDCredential, identityToken, authorizationCode, nonce, getCredentialState, CredentialState, credentialRevokedNotification.
+description: Sign in with Apple rules. Use when implementing ASAuthorizationController or SignInWithAppleButton, nonce and identity token verification, credential state and revocation, session persistence or sign-out.
 id: skill.authenticationservices.foundations
 title: AuthenticationServices — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: AuthenticationServices
 routes: [knowledge.authenticationservices.sign-in-with-apple-request-and-credential, knowledge.authenticationservices.nonce-and-identity-token-verification, knowledge.authenticationservices.credential-state-and-revocation, knowledge.authenticationservices.session-persistence-and-sign-out]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # AuthenticationServices — Foundations Skill
@@ -25,7 +25,7 @@ no Passkeys/WebAuthn APIs, no server-side identity-token verification.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/authenticationservices/.
+`../../knowledge/authenticationservices/`, from this file's directory.
 
 -   Building an `ASAuthorizationAppleIDRequest` via `createRequest()`, setting `requestedScopes`, driving `ASAuthorizationController` through its delegate/presentation-context protocols, or reading `user`/`fullName`/`email`/`identityToken`/`authorizationCode`/`ASAuthorizationError` from the result -> sign-in-with-apple-request-and-credential.md
 -   Generating/hashing a nonce, or forwarding `identityToken`/`authorizationCode` to a backend -> nonce-and-identity-token-verification.md

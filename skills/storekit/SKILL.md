@@ -1,15 +1,15 @@
 ---
 name: storekit
-description: Route StoreKit 2 in-app purchase implementation tasks to the correct Knowledge Contracts -- product loading, purchase initiation, transaction verification, entitlements, transaction updates, restoring purchases, and subscription status/renewal info. Use when calling Product.products(for:), product.purchase(), handling Product.PurchaseResult, checking VerificationResult, reading Transaction.currentEntitlements, calling transaction.finish(), listening to Transaction.updates, calling AppStore.sync(), or reading Product.SubscriptionInfo.Status/RenewalInfo/renewalState. v1 is StoreKit 2 async/await API only -- no legacy StoreKit 1 (SKPaymentQueue/SKProduct/SKPaymentTransaction), no server-side receipt validation or App Store Server API, no StoreKit Configuration file test setup. Triggers on StoreKit, Product.products, product.purchase, PurchaseResult, VerificationResult, currentEntitlements, transaction.finish, Transaction.updates, AppStore.sync, restore purchases, SubscriptionInfo.Status, RenewalInfo, renewalState, subscription group, in-app purchase, IAP.
+description: StoreKit 2 rules. Use when loading products, purchasing, verifying a Transaction, listening to Transaction.updates, unlocking entitlements, restoring purchases, or reading subscription status and renewal.
 id: skill.storekit.foundations
 title: StoreKit — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: StoreKit
 routes: [knowledge.storekit.product-loading-and-purchase, knowledge.storekit.transaction-verification-and-entitlements, knowledge.storekit.transaction-updates-and-restoring-purchases, knowledge.storekit.subscription-status-and-renewal-info]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # StoreKit — Foundations Skill
@@ -25,7 +25,7 @@ file test setup in Xcode.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/storekit/.
+`../../knowledge/storekit/`, from this file's directory.
 
 -   Loading products with `Product.products(for:)`, initiating a purchase with `product.purchase()`, or handling `Product.PurchaseResult` (`.success`/`.userCancelled`/`.pending`) -> product-loading-and-purchase.md
 -   Checking a `VerificationResult` for `.verified`/`.unverified`, reading `Transaction.currentEntitlements`, or calling `transaction.finish()` -> transaction-verification-and-entitlements.md

@@ -1,15 +1,15 @@
 ---
 name: privacy
-description: Route Privacy Manifest (PrivacyInfo.xcprivacy) implementation tasks to the correct Knowledge Contracts -- file structure/bundling, required-reason API declarations, collected data type declarations, and tracking domains/third-party SDK signatures. Use when writing or editing PrivacyInfo.xcprivacy, NSPrivacyCollectedDataTypes, NSPrivacyAccessedAPITypes, NSPrivacyAccessedAPITypeReasons, NSPrivacyTracking, NSPrivacyTrackingDomains, NSPrivacyCollectedDataType, NSPrivacyCollectedDataTypePurposes, or handling "required reason API" / "privacy manifest" / "third-party SDK signature" tasks. v1 is manifest file implementation/schema only -- no App Store Connect nutrition-label questionnaire, no permission-request UI design, no Info.plist usage strings, no Keychain/security. Triggers on PrivacyInfo.xcprivacy, privacy manifest, NSPrivacyTracking, NSPrivacyTrackingDomains, NSPrivacyCollectedDataTypes, NSPrivacyAccessedAPITypes, NSPrivacyAccessedAPITypeReasons, required reason API, App Privacy Configuration, third-party SDK signature.
+description: Privacy manifest rules. Use when writing PrivacyInfo.xcprivacy, declaring required reason APIs, collected data types or tracking domains, or checking third-party SDK manifests and signatures.
 id: skill.privacy.foundations
 title: Privacy — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: Privacy
 routes: [knowledge.privacy.manifest-file-structure-and-scope, knowledge.privacy.required-reason-api-declarations, knowledge.privacy.collected-data-types-declaration, knowledge.privacy.tracking-domains-and-third-party-sdk-signatures]
 related: [knowledge.human-interface-guidelines.privacy, knowledge.app-store-review-guidelines.privacy-manifest, knowledge.app-store-review-guidelines.privacy-nutrition-label]
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # Privacy — Foundations Skill
@@ -25,7 +25,7 @@ permission-UI design, not Info.plist strings, not credential storage.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/privacy/.
+`../../knowledge/privacy/`, from this file's directory.
 
 -   File placement, bundling per product type, or per-target/framework/xcframework manifest requirements -> manifest-file-structure-and-scope.md
 -   `NSPrivacyAccessedAPITypes`/`NSPrivacyAccessedAPITypeReasons`, required-reason API categories or justification codes -> required-reason-api-declarations.md

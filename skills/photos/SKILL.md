@@ -1,15 +1,15 @@
 ---
 name: photos
-description: Route Photos and PhotoKit implementation tasks to the correct Knowledge Contracts -- picking assets with no authorization, requesting library access and its usage-description keys, the limited library, fetching assets, requesting images, and writing to the library. Use when presenting PhotosPicker or PHPickerViewController, configuring PHPickerConfiguration/selectionLimit/PHPickerFilter, reading PHPickerResult.itemProvider or assetIdentifier or PhotosPickerItem, calling PHPhotoLibrary.requestAuthorization(for:) or authorizationStatus(for:), declaring NSPhotoLibraryUsageDescription/NSPhotoLibraryAddUsageDescription, handling PHAuthorizationStatus.limited or presentLimitedLibraryPicker(from:), fetching with PHFetchOptions/PHFetchResult, requesting images through PHImageManager/PHCachingImageManager, or saving with performChanges and PHAssetCreationRequest. v1 is library access, reading, and saving only -- no photo editing (PHContentEditingInput/Output), no PHLivePhotoView, no AVAsset export, and no camera capture (that is AVFoundation, not this domain). Triggers on Photos, PhotoKit, PhotosUI, photo library, PHPickerViewController, PhotosPicker, PHPhotoLibrary, PHAsset, PHAsset.location, PHFetchResult, PHImageManager, PHAssetCreationRequest, limited library, photo permission, save to photos, photo picker.
+description: Photos and PhotosUI rules. Use when picking photos with PhotosPicker or PHPicker, requesting full or limited library access, fetching PHAsset, loading images with PHImageManager, or saving to the library.
 id: skill.photos.foundations
 title: Photos — Foundations
-version: 0.1.0
+version: 0.1.1
 status: Draft
 artifact_type: skill
 domain: Photos
 routes: [knowledge.photos.picker-and-selection-results, knowledge.photos.authorization-and-access-levels, knowledge.photos.limited-library, knowledge.photos.asset-fetching, knowledge.photos.image-requests, knowledge.photos.saving-to-the-library]
 related: []
-last_updated: 2026-08-09
+last_updated: 2026-12-24
 ---
 
 # Photos — Foundations Skill
@@ -27,7 +27,7 @@ camera.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/photos/.
+`../../knowledge/photos/`, from this file's directory.
 
 -   Presenting `PhotosPicker` or `PHPickerViewController`; setting `selectionLimit`/`maxSelectionCount` or a `PHPickerFilter`; reading `PHPickerResult.itemProvider`/`assetIdentifier` or a `PhotosPickerItem` -> picker-and-selection-results.md
 -   Calling `PHPhotoLibrary.requestAuthorization(for:handler:)`/`authorizationStatus(for:)`; choosing `PHAccessLevel.addOnly` vs `.readWrite`; declaring `NSPhotoLibraryUsageDescription`/`NSPhotoLibraryAddUsageDescription`; branching on `PHAuthorizationStatus` -> authorization-and-access-levels.md

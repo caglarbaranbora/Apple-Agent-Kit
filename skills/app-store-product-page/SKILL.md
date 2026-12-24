@@ -1,9 +1,9 @@
 ---
 name: app-store-product-page
-description: Route App Store product page asset tasks to the correct Knowledge Contracts — screenshot specifications, app preview specifications, creative assets (product page header, search results, universal asset), In-App Event media, asset content restrictions, header and search result messaging, image and video asset design, and asset sequencing. Use when sizing or exporting screenshots or app previews, designing a product page header or search result creative asset, preparing In-App Event media, choosing a poster frame, or ordering screenshots for the App Store. v1 is iOS/iPadOS visual assets only — no product page text fields, no Mac/TV/Vision/Watch asset specs. Whether a screenshot passes App Review is owned by app-store-review-guidelines. Triggers on screenshot specifications, screenshot sizes, App Store screenshot size, app preview specifications, app preview video, product page header, search result creative asset, creative assets, universal creative asset, In-App Event media, event card, poster frame, Asset Library, product page preview tool, App Store asset best practices, iPhone Duo screenshots.
+description: App Store product page assets for iPhone and iPad. Use when sizing or designing screenshots, app previews, header or search creative assets, In-App Event media or poster frames, including iPhone Duo sizes.
 id: skill.app-store-product-page.foundations
 title: App Store Product Page — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: App Store Product Page
@@ -11,7 +11,7 @@ routes: [knowledge.app-store-product-page.screenshot-specifications, knowledge.a
 related:
   - skill.app-store-review-guidelines.submission
   - skill.human-interface-guidelines.foundations
-last_updated: 2026-10-15
+last_updated: 2026-12-24
 ---
 
 # App Store Product Page — Foundations Skill
@@ -24,7 +24,7 @@ Product Page Knowledge Contracts.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/app-store-product-page/.
+`../../knowledge/app-store-product-page/`, from this file's directory.
 
 -   Screenshot sizes and counts -> screenshot-specifications.md
 -   App preview encoding and placement -> app-preview-specifications.md

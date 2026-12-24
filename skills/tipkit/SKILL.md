@@ -1,15 +1,15 @@
 ---
 name: tipkit
-description: Route TipKit implementation tasks to the correct Knowledge Contracts -- tip declaration and content, display rules and event triggers, tip options and app configuration, and presenting tips/tip groups. Use when conforming a struct to Tip, setting title/message/image/actions, writing #Rule(_:) with Tips.Parameter or Tips.Event, calling Tips.configure(_:), setting MaxDisplayCount/MaxDisplayDuration/IgnoresDisplayFrequency, presenting TipView/popoverTip/TipUIView/TipUIPopoverViewController, grouping tips with TipGroup, or calling invalidate(reason:). v1 is in-app feature tips/onboarding hints on iOS 17+ only -- no custom TipViewStyle authoring beyond the system default, no watchOS-specific presentation differences, and no CloudKit sync of the tip datastore (Tips.ConfigurationOption.cloudKitContainer(_:) is real and documented but out of scope). Triggers on TipKit, Tip protocol, TipView, TipUIView, TipUIPopoverViewController, TipGroup, Tips.configure, #Rule, Tips.Parameter, Tips.Event, Tip.Action, Tip.Option, MaxDisplayCount, IgnoresDisplayFrequency, invalidate(reason:), InvalidationReason.
+description: 'TipKit rules. Use when declaring a Tip, setting display rules (#Rule, Tips.Event), frequency or options with Tips.configure, or showing tips with TipView, popoverTip or TipGroup.'
 id: skill.tipkit.foundations
 title: TipKit — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: TipKit
 routes: [knowledge.tipkit.tip-declaration-and-content, knowledge.tipkit.display-rules-and-event-triggers, knowledge.tipkit.tip-options-and-app-configuration, knowledge.tipkit.presenting-tips-and-tip-groups]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # TipKit — Foundations Skill
@@ -27,7 +27,7 @@ CloudKit sync of the tip datastore.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/tipkit/.
+`../../knowledge/tipkit/`, from this file's directory.
 
 -   Conforming a `struct` to `Tip`; implementing `title`/`message`/`image`; adding buttons via `actions`/`Tip.Action` -> tip-declaration-and-content.md
 -   Writing the `rules` property with the `#Rule(_:)` macro over a `Tips.Parameter`-wrapped variable or a `Tips.Event`; donating with `sendDonation(_:)`/`donate()`; combining multiple rules -> display-rules-and-event-triggers.md

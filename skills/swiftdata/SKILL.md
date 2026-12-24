@@ -1,15 +1,15 @@
 ---
 name: swiftdata
-description: Route SwiftData implementation tasks to the correct Knowledge Contracts -- declaring persistent model classes with @Model/@Attribute/@Relationship/@Transient, creating and injecting a ModelContainer/ModelConfiguration via .modelContainer, ModelContext CRUD (insert/delete/save/autosave/undo), fetching with @Query or FetchDescriptor+context.fetch(_:), and @Relationship(deleteRule:) referential integrity. Use when writing @Model class RemoteImage { ... }, @Attribute(.unique), @Relationship(deleteRule:inverse:), @Transient, ModelContainer(for:configurations:), ModelConfiguration(isStoredInMemoryOnly:), .modelContainer(for:)/.modelContainer(_:), @Environment(\.modelContext), context.insert(_:)/delete(_:)/save(), context.autosaveEnabled, context.undoManager, @Query(filter:sort:order:), #Predicate, FetchDescriptor<Model>(predicate:sortBy:), context.fetch(_:), or choosing .cascade/.nullify/.deny/.noAction delete rules. v1 is SwiftData only -- no CloudKit sync (ModelConfiguration(cloudKitDatabase:)), no SchemaMigrationPlan/VersionedSchema migration, no Core Data interop (NSManagedObjectContext/NSFetchRequest are a separate domain), no #Index/#Unique macros beyond basic @Attribute(.unique), and no widget-extension/App-Group container sharing specifics. Triggers on SwiftData, @Model, @Attribute, @Relationship, @Transient, ModelContainer, ModelConfiguration, ModelContext, modelContainer, modelContext, @Query, FetchDescriptor, #Predicate, deleteRule, cascade delete.
+description: 'SwiftData rules. Use when defining @Model classes, configuring ModelContainer, inserting, saving or importing with ModelContext, querying with @Query, #Predicate or FetchDescriptor, or setting delete rules.'
 id: skill.swiftdata.foundations
 title: SwiftData — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: SwiftData
 routes: [knowledge.swiftdata.model-definition, knowledge.swiftdata.model-container-setup, knowledge.swiftdata.model-context-crud, knowledge.swiftdata.querying-with-query-and-fetchdescriptor, knowledge.swiftdata.relationships-and-cascade-delete]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # SwiftData — Foundations Skill
@@ -27,7 +27,7 @@ interop, and not the `#Index`/`#Unique` macros beyond a basic mention.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/swiftdata/.
+`../../knowledge/swiftdata/`, from this file's directory.
 
 -   Annotating a class with `@Model`; customizing a property with `@Attribute` (e.g. `.unique`) or `@Transient`; declaring a `@Relationship` property and its `inverse:`; or asking what SwiftData auto-synthesizes (`Identifiable`/`Hashable`/`Observable`, not `Codable`) -> model-definition.md
 -   Setting up `.modelContainer(for:)`/`.modelContainer(_:)`; configuring `ModelConfiguration` (`isStoredInMemoryOnly`, `allowsSave`); creating a `ModelContainer(for:configurations:)` manually for previews/tests/non-SwiftUI code; or wiring `@Environment(\.modelContext)` -> model-container-setup.md

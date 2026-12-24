@@ -1,9 +1,9 @@
 ---
 name: uikit
-description: Route UIKit screen-scaffolding implementation tasks to the correct Knowledge Contracts — view controller lifecycle and composition, programmatic Auto Layout (constraints, stack views, safe area), navigation (UINavigationController, UITabBarController, modal presentation), and diffable table/collection views. Use when writing or reviewing UIKit screens, layout code, navigation flow, or list/grid UI. v1 is programmatic UI only (no Storyboard/XIB) and diffable data sources only (no classic cellForRowAt). Gestures, animation, custom transitions, and SwiftUI interop are out of scope here — see the uikit-interaction skill; accessibility API implementation — see the accessibility skill. Triggers on UIViewController, viewDidLoad, viewWillAppear, addChild, NSLayoutConstraint, layout anchors, UIStackView, safeAreaLayoutGuide, UINavigationController, UITabBarController, UITableViewDiffableDataSource, UICollectionViewCompositionalLayout, UICollectionViewDiffableDataSource, CellRegistration, prepareForReuse, present, dismiss, UIModalPresentationStyle.
+description: UIKit screen building. Use when working on UIViewController lifecycle, Auto Layout, UIStackView, navigation or tab bar controllers, diffable table and collection views, cell configuration or modal presentation.
 id: skill.uikit.foundations
 title: UIKit — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: UIKit
@@ -13,7 +13,7 @@ related:
   - skill.accessibility.foundations
   - skill.swiftui.foundations
   - skill.human-interface-guidelines.foundations
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # UIKit — Foundations Skill
@@ -28,7 +28,7 @@ Storyboard/XIB) and diffable data sources only (no classic
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/uikit/.
+`../../knowledge/uikit/`, from this file's directory.
 
 -   Screen lifecycle & composition -> view-controller-lifecycle.md, view-controller-composition.md
 -   Layout -> auto-layout-constraints.md, auto-layout-stack-views.md, safe-area-and-layout-guides.md

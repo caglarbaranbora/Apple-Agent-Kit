@@ -1,15 +1,15 @@
 ---
 name: app-tracking-transparency
-description: Route App Tracking Transparency / IDFA implementation tasks to the correct Knowledge Contracts -- authorization request mechanics, authorization status handling, IDFA access, and the NSUserTrackingUsageDescription Info.plist requirement. Use when calling requestTrackingAuthorization, checking trackingAuthorizationStatus, reading advertisingIdentifier, or writing NSUserTrackingUsageDescription. v1 is iOS/iPadOS AppTrackingTransparency + AdSupport framework API only -- no tvOS-specific behavior, no SKAdNetwork, no AdServices attribution. Triggers on ATTrackingManager, requestTrackingAuthorization, trackingAuthorizationStatus, ATTrackingManagerAuthorizationStatus, ASIdentifierManager, advertisingIdentifier, IDFA, NSUserTrackingUsageDescription, App Tracking Transparency, tracking authorization.
+description: App Tracking Transparency rules. Use when asking for tracking permission with ATTrackingManager, reading the IDFA (advertisingIdentifier), or writing NSUserTrackingUsageDescription.
 id: skill.app-tracking-transparency.foundations
 title: App Tracking Transparency — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: App Tracking Transparency
 routes: [knowledge.app-tracking-transparency.authorization-request, knowledge.app-tracking-transparency.status-and-idfa-access, knowledge.app-tracking-transparency.usage-string-and-info-plist]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # App Tracking Transparency — Foundations Skill
@@ -24,7 +24,7 @@ no tvOS-specific behavior, no SKAdNetwork, no AdServices attribution.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/app-tracking-transparency/.
+`../../knowledge/app-tracking-transparency/`, from this file's directory.
 
 -   Calling requestTrackingAuthorization or handling its call mechanics -> authorization-request.md
 -   Checking trackingAuthorizationStatus or reading advertisingIdentifier -> status-and-idfa-access.md

@@ -1,15 +1,15 @@
 ---
 name: local-authentication
-description: Route Face ID/Touch ID/device-passcode implementation tasks to the correct Knowledge Contracts -- availability and biometry-type detection, policy evaluation, reason strings and Info.plist, error handling, LAContext lifecycle, Keychain-biometric binding, and fallback UX. Use when checking biometric availability, calling evaluatePolicy, writing an NSFaceIDUsageDescription string, handling an LAError, managing LAContext lifetime, binding a Keychain item to biometrics via SecAccessControl, or deciding on a passcode fallback. v1 is iOS/iPadOS LocalAuthentication framework API only -- no macOS/watchOS-specific behavior, no general Keychain storage (SecItemAdd/Copy/Update for non-biometric-bound items). Triggers on Face ID, Touch ID, LAContext, LABiometryType, canEvaluatePolicy, evaluatePolicy, deviceOwnerAuthentication, deviceOwnerAuthenticationWithBiometrics, LAPolicy, LAError, biometryNotEnrolled, biometryLockout, NSFaceIDUsageDescription, localizedReason, localizedFallbackTitle, SecAccessControl, biometryCurrentSet, biometryAny, biometric Keychain, Enter Passcode fallback, biometric authentication.
+description: LocalAuthentication rules. Use when adding Face ID, Touch ID or passcode checks with LAContext, handling LAError, writing NSFaceIDUsageDescription, or protecting Keychain items with biometrics.
 id: skill.local-authentication.foundations
 title: Local Authentication — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: Local Authentication
 routes: [knowledge.local-authentication.availability-and-biometry-type, knowledge.local-authentication.policy-evaluation, knowledge.local-authentication.reason-strings-and-info-plist, knowledge.local-authentication.error-handling, knowledge.local-authentication.context-lifecycle, knowledge.local-authentication.keychain-biometric-binding, knowledge.local-authentication.fallback-ux-and-passcode]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # Local Authentication — Foundations Skill
@@ -25,7 +25,7 @@ general Keychain storage.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/local-authentication/.
+`../../knowledge/local-authentication/`, from this file's directory.
 
 -   Checking availability or biometry type -> availability-and-biometry-type.md
 -   Calling evaluatePolicy / choosing a policy -> policy-evaluation.md
