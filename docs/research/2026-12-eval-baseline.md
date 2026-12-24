@@ -1,0 +1,98 @@
+# Eval Baseline — December 2026
+
+Status: Research note (not a normative artifact — not a Reference/Knowledge/Skill/Workflow)
+
+## Setup
+
+| Item | Value |
+|---|---|
+| Date | 2026-12-24 |
+| Kit | 2.5.1, content at commit `29d4508` |
+| Claude Code | 2.1.358 |
+| Model | `claude-sonnet-5-6`, 1,000,000-token context window |
+| Suite | 12 cases, 3 runs per arm, 72 runs, no judge model |
+| Extra tool grants | None |
+| Always-on tokens (`claude plugin details`) | ~17,387 |
+
+```bash
+claude plugin eval . --model claude-sonnet-5-6 --runs 3 -j 6 --ablation with-without \
+  --trust-plugin --no-publish --keep-temp --max-cost-usd 15
+```
+
+The run completed in 97 seconds with no errored runs. List-price cost: $4.48.
+
+## Headline finding
+
+**On these questions the kit changed the outcome in 1 of 11 positive cases, at 2.7 times
+the cost.** The one gain is iPhone Duo screenshot sizes, a fact too recent for the
+model to know. On the other ten, Sonnet 5.6 answered correctly without the kit.
+
+## Results
+
+"Skill" counts runs that invoked the expected Skill. "Contract" counts runs that read
+the expected Knowledge Contract. Cost is the mean per run, with kit / without.
+
+| Case | With | Without | Delta | Skill | Contract | Cost (USD) |
+|---|---|---|---|---|---|---|
+| `product-page-duo-sizes` | 3/3 | 0/3 | +1.00 | 3/3 | 3/3 | 0.082 / 0.033 |
+| `backgroundtasks-register-false` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.106 / 0.039 |
+| `combine-assign-leak` | 3/3 | 3/3 | 0 | **0/3** | **0/3** | 0.074 / 0.033 |
+| `localization-detect-rtl` | 3/3 | 3/3 | 0 | **0/3** | **0/3** | 0.067 / 0.029 |
+| `photos-limited-library` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.106 / 0.033 |
+| `review-us-external-link` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.086 / 0.029 |
+| `storekit-ask-to-buy` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.117 / 0.038 |
+| `swiftdata-background-import` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.107 / 0.038 |
+| `swiftui-navigationview` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.096 / 0.036 |
+| `testing-callback-wait` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.095 / 0.029 |
+| `tipkit-one-urgent-tip` | 3/3 | 3/3 | 0 | 3/3 | 3/3 | 0.093 / 0.030 |
+| `unrelated-react` (negative) | 3/3 | 3/3 | 0 | none, as intended | n/a | 0.068 / 0.030 |
+
+Totals over 36 runs per arm:
+
+| | With kit | Without | Ratio |
+|---|---|---|---|
+| Cost (USD) | 3.29 | 1.20 | 2.7x |
+| Turns | 150 | 55 | 2.7x |
+| Output tokens | 42,246 | 30,893 | 1.4x |
+| Cache-write tokens | 673,233 | 211,354 | 3.2x |
+| Cache-read tokens | 1,700,216 | 407,264 | 4.2x |
+| Summed run time (s) | 338 | 242 | 1.4x |
+
+## What the transcripts show
+
+- **The always-on listing has a price even when nothing fires.** `unrelated-react` took
+  one turn in both arms and invoked no Skill, yet cost 2.3 times as much with the kit.
+- **A wrong Contract did not mislead this model.** `external-payment-links.md` Rule 2
+  demands an entitlement on the United States storefront; guideline 3.1.1(a) says none
+  is required. In all three runs the model read the Contract and still answered
+  correctly, and said the file was wrong. This case was expected to fail and did not. A weaker
+  model may follow the Contract, so the rule still has to be fixed.
+- **Two Skills never fired.** `combine` and `localization` were not invoked in any run.
+  The model answered from its own knowledge. `combine` has frontmatter that is not
+  valid YAML and `localization` has the longest description (2,605 characters, cut at
+  1,536), but `testing` has invalid YAML too and fired 3/3, so neither is a proven
+  cause.
+- **`tipkit` and `swiftdata` fired 3/3** although an unquoted ` #` cuts their
+  descriptions short. The cut is a defect, but this suite shows no harm from it.
+- **Contract paths resolve.** Every run that invoked a Skill read the right Contract.
+  Some runs first searched for the file; the eval's
+  permissions denied such searches 7 times with the kit, which cost a turn and not
+  the answer.
+
+## Limits
+
+- Ten of eleven positive cases score 1.0 without the kit, so they cannot show an
+  improvement. They only guard against regressions and measure cost.
+- Each case is a short question with one checkable fact. The suite does not measure
+  whether the kit improves code written in a real project.
+- One model, a strong one with a large context window. The listing budget is 1% of the
+  context window, so a smaller window drops more descriptions.
+- The plugin ran alone. Other installed plugins compete for the same listing budget.
+
+## What this suggests
+
+1. The kit earns its cost where Apple's facts are newer than the model: new hardware,
+   revised guidelines, new requirements. New content should go there first.
+2. Shorter descriptions should cut the always-on cost. This suite can measure that.
+3. Before trimming or retiring any Contract, add harder cases: multi-rule code tasks,
+   post-cutoff facts, and a smaller model.
