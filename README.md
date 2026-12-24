@@ -51,14 +51,34 @@ Or install from inside Claude Code (2.1.275 or later) in one step:
 /plugin install apple-agent-kit --marketplace caglarbaranbora/Apple-Agent-Kit
 ```
 
-<details>
-<summary>Codex CLI</summary>
+Claude Code does not update plugins from third-party marketplaces on its own. Turn on
+auto-update for `apple-agent-kit-marketplace` under `/plugin` → **Marketplaces**, or run
+both commands; the second one alone does not see a new release:
 
-The same installer detects `codex` and prints install instructions instead of
-erroring. See [.codex/INSTALL.md](.codex/INSTALL.md) for the plugin-marketplace
-command and a manual clone-and-symlink fallback.
+```bash
+claude plugin marketplace update apple-agent-kit-marketplace
+claude plugin update apple-agent-kit@apple-agent-kit-marketplace
+```
 
-</details>
+### Other AI tools
+
+Every tool reads the same `skills/` directory; there is no separate edition per model.
+
+| Tool | Install | Update |
+|---|---|---|
+| Codex CLI | See [.codex/INSTALL.md](.codex/INSTALL.md) | `codex plugin marketplace upgrade apple-agent-kit-marketplace` |
+| Antigravity CLI | `agy plugin install https://github.com/caglarbaranbora/Apple-Agent-Kit` | Run the install command again |
+| Gemini CLI | `gemini extensions install https://github.com/caglarbaranbora/Apple-Agent-Kit` | `gemini extensions update apple-agent-kit`, or add `--auto-update` when installing |
+| Copilot CLI | `copilot plugin marketplace add caglarbaranbora/Apple-Agent-Kit`, then `copilot plugin install apple-agent-kit@apple-agent-kit-marketplace` | `copilot plugin marketplace update apple-agent-kit-marketplace`, then `copilot plugin update apple-agent-kit` |
+
+- **Gemini CLI** installs from the latest GitHub release, so it needs a release newer than
+  2.6.0. It asks for consent again when an update changes a Skill.
+- **What was tested:** on macOS, 2026-12-24, that each tool installs all 37 Skill files and
+  that every Knowledge Contract directory they point to is there. Gemini CLI was tested
+  from a local copy only. Answers from the models
+  behind Antigravity, Gemini CLI and Copilot CLI were not evaluated.
+- **Do not use `npx skills add`** or copy single folders out of `skills/`. A Skill reads its
+  rules from `knowledge/` next to it, so a copy without that directory loads but has no rules.
 
 ## Why this exists, and how it works
 
@@ -102,9 +122,9 @@ Core Location. Full catalogue and routing tables: [skills/index.md](skills/index
 
 ## What's New
 
+- 2026-12-24 — **More AI tools.** The kit now also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
 - 2026-12-24 — **Age assurance landed.** A new `age-assurance` Skill covers the Declared Age Range API, parental consent for significant app updates and consent withdrawal, in time for California's January 1, 2027 change.
 - 2026-12-24 — **App Review Guidelines revision of 2026-10-16 applied (Section 5 excepted).** External payment links corrected, creative asset rules (2.3.14), hidden features (2.5.19) and AI content moderation (1.2). Also new: the age rating declarations due January 12, 2027.
-- 2026-12-24 — Skill descriptions cut to 220 characters each: the kit's always-on cost drops from ~17,400 to ~3,100 tokens per session.
 
 Only the 3 most recent entries live here — see [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
