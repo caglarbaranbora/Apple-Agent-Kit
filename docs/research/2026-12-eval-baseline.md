@@ -105,9 +105,35 @@ the changes were measured together, no single one can be credited with a result.
   change made the kit cheaper and easier to trigger, not more accurate.
 - 25 of the 36 Skills have no case here, so their triggering is untested.
 
+## Guideline update, four cases
+
+Same day and model, on the branch that applies the 2026-10-16 App Review Guidelines
+revision and the age rating declarations. Two new cases and two existing ones, 3 runs per
+arm: 24 runs, no errored runs, $1.11. The four cases ran as separate processes at once, so
+their times are not comparable with the runs above.
+
+| Case | With the kit | Without | Cost per run, with / without (USD) |
+|---|---|---|---|
+| `age-rating-shared-location` (new) | 3/3 | 0/3 | 0.062 / 0.035 |
+| `creative-asset-discount` (new) | 3/3 | 0/3 | 0.064 / 0.030 |
+| `product-page-duo-sizes` | 3/3 | 0/3 | 0.057 / 0.036 |
+| `review-us-external-link` | 3/3 | 3/3 | 0.058 / 0.028 |
+
+- The expected Skill and Contract loaded in all 12 runs with the kit.
+- `age-rating-shared-location`: without the kit the model said it knew of no new
+  declaration and no deadline. It did not guess.
+- `creative-asset-discount`: without the kit the model still said not to show the
+  discount, but named guideline 2.3.7 instead of 2.3.14. The kit corrected the citation,
+  not the advice.
+- `review-us-external-link`: in the earlier runs the model overruled the Contract, which
+  was wrong. It now quotes the Contract, and all three answers limit the exemption to the
+  United States storefront.
+- The two new cases were chosen because the kit had just been given these facts. They show
+  that new content reaches the answer, not how often users ask about it.
+
 ## Limits
 
-- Ten of eleven positive cases score 1.0 without the kit, so they cannot show an
+- In the original suite, ten of eleven positive cases score 1.0 without the kit, so they cannot show an
   improvement. They only guard against regressions and measure cost.
 - Each case is a short question with one checkable fact. The suite does not measure
   whether the kit improves code written in a real project.
