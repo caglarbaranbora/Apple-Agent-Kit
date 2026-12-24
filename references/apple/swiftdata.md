@@ -1,7 +1,7 @@
 # SwiftData
 
 Status: Approved
-Version: 1.0.0
+Version: 1.0.1
 
 ## Metadata
 
@@ -9,12 +9,12 @@ Version: 1.0.0
 id: reference.apple.swiftdata
 artifact_type: reference
 title: SwiftData
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Reference index for Apple's SwiftData documentation, scoped to this domain's v1.
 domain: SwiftData
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ```
 
 ## Source
@@ -46,7 +46,7 @@ https://developer.apple.com/documentation/swiftui/view/modelcontainer(for:inmemo
 
 Reference index for Apple's SwiftData documentation, scoped to this domain's v1: declaring persistent model classes with the `@Model` macro plus `@Attribute`, `@Relationship`, and `@Transient`; creating and injecting a `ModelContainer` via SwiftUI's `.modelContainer(for:)`/`.modelContainer(_:)` modifiers or a manual `ModelContainer(for:configurations:)` initializer, and configuring storage with `ModelConfiguration`; performing CRUD through `ModelContext` (`insert(_:)`, `delete(_:)`, `save()`, `autosaveEnabled`, `undoManager`); fetching declaratively in SwiftUI with `@Query` (`#Predicate`, `sort:`, `order:`) versus imperatively with `FetchDescriptor`/`context.fetch(_:)`; and controlling referential integrity on delete with `@Relationship(deleteRule:)`. SwiftData is Apple's modern, SwiftUI-native persistence framework; it is a distinct framework from Core Data (`NSManagedObjectContext`, `NSFetchRequest`), which is its own separate domain not documented here.
 
-Out of scope for v1: CloudKit sync integration (`ModelConfiguration(cloudKitDatabase:)`, `groupContainer`); `SchemaMigrationPlan`/`VersionedSchema` and lightweight vs. custom migration; the Core Data interop/migration path; the `#Index`/`#Unique` macros beyond the basic `@Attribute(.unique)` mention; and SwiftData in widget extensions or App Group container sharing.
+Out of scope for v1: CloudKit sync (`ModelConfiguration(cloudKitDatabase:)`, owned by `cloudkit`); `groupContainer`; `SchemaMigrationPlan`/`VersionedSchema` and lightweight vs. custom migration; the Core Data interop/migration path; the `#Index`/`#Unique` macros beyond the basic `@Attribute(.unique)` mention; and SwiftData in widget extensions or App Group container sharing.
 
 ## Primary Topics
 

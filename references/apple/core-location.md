@@ -1,7 +1,7 @@
 # Core Location
 
 Status: Draft
-Version: 0.1.0
+Version: 0.1.1
 
 ## Metadata
 
@@ -9,12 +9,12 @@ Version: 0.1.0
 id: reference.apple.core-location
 artifact_type: reference
 title: Core Location
-version: 0.1.0
+version: 0.1.1
 status: Draft
 owner: Apple Agent Kit
 summary: Reference index for Apple's Core Location documentation, scoped to this domain's v1.
 domain: Core Location
-last_updated: 2026-08-09
+last_updated: 2026-12-24
 ```
 
 ## Source
@@ -53,7 +53,7 @@ https://developer.apple.com/documentation/corelocation/requesting-authorization-
 
 Reference index for Apple's Core Location documentation, scoped to this domain's v1: requesting authorization through `CLLocationManager` (`CLAuthorizationStatus`, the `authorizationStatus` property, `locationManagerDidChangeAuthorization(_:)`, and the ordering constraint between `requestWhenInUseAuthorization()` and `requestAlwaysAuthorization()` that produces the two-prompt Provisional Always flow); declaring the matching Information Property List keys (`NSLocationWhenInUseUsageDescription`, `NSLocationAlwaysAndWhenInUseUsageDescription`, `NSLocationTemporaryUsageDescriptionDictionary`); receiving updates through either `CLLocationUpdate.liveUpdates(_:)` or the `CLLocationManagerDelegate` pair `startUpdatingLocation()`/`locationManager(_:didUpdateLocations:)`; requesting accuracy (`desiredAccuracy`, `kCLLocationAccuracyReduced`) and handling the reduced-accuracy grant (`accuracyAuthorization`, `CLAccuracyAuthorization`, `requestTemporaryFullAccuracyAuthorization(withPurposeKey:)`); and running without the app in the foreground — `allowsBackgroundLocationUpdates` with the `UIBackgroundModes` `location` value, `startMonitoringSignificantLocationChanges()`, and condition monitoring with `CLMonitor`/`CLCircularGeographicCondition`, including the relaunches each of those produces.
 
-Out of scope for v1: `CLGeocoder` forward and reverse geocoding; beacon ranging (`CLBeacon`, `CLBeaconIdentityCondition`) and iBeacon; heading and course (`CLHeading`, `startUpdatingHeading()`); visit monitoring (`CLVisit`); `CLLocationButton`/`LocationButton` as a UI component; the deprecated `startMonitoring(for:)` region API superseded by `CLMonitor`; and displaying a location on a map, which belongs to a future map-rendering domain rather than this one.
+Out of scope for v1: beacon ranging (`CLBeacon`, `CLBeaconIdentityCondition`) and iBeacon; heading and course (`CLHeading`, `startUpdatingHeading()`); visit monitoring (`CLVisit`); `CLLocationButton`/`LocationButton` as a UI component; the deprecated `startMonitoring(for:)` region API superseded by `CLMonitor`; and displaying a location on a map and geocoding, which are owned by `mapkit`.
 
 ## Primary Topics
 

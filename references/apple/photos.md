@@ -1,7 +1,7 @@
 # Photos
 
 Status: Draft
-Version: 0.1.0
+Version: 0.1.1
 
 ## Metadata
 
@@ -9,12 +9,12 @@ Version: 0.1.0
 id: reference.apple.photos
 artifact_type: reference
 title: Photos
-version: 0.1.0
+version: 0.1.1
 status: Draft
 owner: Apple Agent Kit
 summary: Reference index for Apple's PhotoKit and PhotosUI documentation, scoped to this domain's v1.
 domain: Photos
-last_updated: 2026-08-09
+last_updated: 2026-12-24
 ```
 
 ## Source
@@ -66,7 +66,7 @@ https://developer.apple.com/documentation/photosui/phpickerviewcontroller
 
 Reference index for Apple's PhotoKit and PhotosUI documentation, scoped to this domain's v1: picking assets without any authorization at all through `PHPickerViewController` and its SwiftUI-native equivalent `PhotosPicker`, reading what those pickers return (`PHPickerResult.itemProvider`, `assetIdentifier`, `PhotosPickerItem`'s `Transferable` conformance) and configuring them (`PHPickerConfiguration`, `selectionLimit`, `PHPickerFilter`); requesting library access when the picker is not enough — `PHPhotoLibrary.requestAuthorization(for:handler:)`/`authorizationStatus(for:)` with `PHAccessLevel` and `PHAuthorizationStatus`, and the matching Information Property List keys `NSPhotoLibraryUsageDescription` and `NSPhotoLibraryAddUsageDescription`; the limited library (`PHAuthorizationStatus.limited`, `presentLimitedLibraryPicker(from:)`, the `PHPhotoLibraryPreventAutomaticLimitedAccessAlert` Information Property List key, and `PHPhotoLibraryChangeObserver` as the signal a selection changed); fetching and displaying assets (`PHAsset` and its `location`, `PHAssetCollection`, `PHFetchOptions`, `PHFetchResult`, `PHImageManager`/`PHCachingImageManager` with `PHImageRequestOptions`); and writing to the library inside a change block (`performChanges(_:completionHandler:)`, `PHAssetChangeRequest`, `PHAssetCreationRequest`).
 
-Out of scope for v1: photo and video *editing* (`PHContentEditingInput`/`PHContentEditingOutput`, adjustment data, and Photo Editing extensions); Live Photo playback surfaces (`PHLivePhotoView`); video playback and `AVAsset` export from a `PHAsset`; `PHAssetResource`-level resource copying; iCloud Shared Albums, Shared Photo Library, and cloud-identifier mapping; camera capture, which is AVFoundation's and not this framework's; and the deprecated `UIImagePickerController`, which `PHPickerViewController` replaces.
+Out of scope for v1: photo and video *editing* (`PHContentEditingInput`/`PHContentEditingOutput`, adjustment data, and Photo Editing extensions); Live Photo playback surfaces (`PHLivePhotoView`); video playback and `AVAsset` export from a `PHAsset`; `PHAssetResource`-level resource copying; iCloud Shared Albums, Shared Photo Library, and cloud-identifier mapping; camera capture, which is owned by `avfoundation`; and the deprecated `UIImagePickerController`, which `PHPickerViewController` replaces.
 
 ## Primary Topics
 

@@ -1,7 +1,7 @@
 # Model Container Setup
 
 Status: Approved
-Version: 1.0.0
+Version: 1.0.1
 
 ## Metadata
 
@@ -9,7 +9,7 @@ Version: 1.0.0
 id: knowledge.swiftdata.model-container-setup
 artifact_type: knowledge
 title: Model Container Setup
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Defines creating and injecting a SwiftData ModelContainer -- the SwiftUI .modelContainer(for:) scene/view modifier, ModelConfiguration (in-memory vs. on-disk via isStoredInMemoryOnly), the manual ModelContainer(for:configurations:) initializer for non-SwiftUI contexts or previews, and how .modelContainer makes a ModelContext available via @Environment(\.modelContext).
@@ -31,7 +31,7 @@ depends_on:
   - knowledge.swiftdata.model-definition
 related:
   - knowledge.swiftdata.model-context-crud
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -50,7 +50,7 @@ This contract governs creating a `ModelContainer` for one or more `@Model` types
 
 ### Excluded
 
-- `ModelConfiguration(cloudKitDatabase:)` and CloudKit sync — out of scope for v1
+- `ModelConfiguration(cloudKitDatabase:)` and CloudKit sync — owned by `cloudkit`
 - `SchemaMigrationPlan`/`VersionedSchema` migration — out of scope for v1
 - Reading/writing models once the context exists — see `model-context-crud`
 - App Group container sharing and widget-extension-specific setup — out of scope for v1

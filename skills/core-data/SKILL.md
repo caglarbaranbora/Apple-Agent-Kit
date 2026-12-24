@@ -3,7 +3,7 @@ name: core-data
 description: Core Data rules. Use when defining NSManagedObject models, setting up NSPersistentContainer, saving or deleting with NSManagedObjectContext, querying with NSFetchRequest or @FetchRequest, or choosing delete rules.
 id: skill.core-data.foundations
 title: Core Data — Foundations
-version: 1.0.1
+version: 1.0.2
 status: Approved
 artifact_type: skill
 domain: Core Data
@@ -63,7 +63,7 @@ Never load more than the contracts relevant to the specific question.
 Stop and report if the requested topic has no matching Knowledge Contract
 in knowledge/core-data/ — do not guess or fall back to general knowledge.
 
--   `NSPersistentCloudKitContainer`/CloudKit sync — Deferred
+-   `NSPersistentCloudKitContainer`/CloudKit sync — owned by `cloudkit`
 -   Lightweight and mapping-model migration (`NSMigrationManager`,
     versioned/mapping models) — Deferred
 -   `NSFetchedResultsController` — Deferred; do not fabricate its behavior
