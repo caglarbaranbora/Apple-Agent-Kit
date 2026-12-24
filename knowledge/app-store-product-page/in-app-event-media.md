@@ -1,6 +1,6 @@
 # In-App Event Media
 
-Status: Approved Version: 1.0.0
+Status: Approved Version: 1.1.0
 
 ## Metadata
 
@@ -8,7 +8,7 @@ Status: Approved Version: 1.0.0
 id: knowledge.app-store-product-page.in-app-event-media
 artifact_type: knowledge
 title: In-App Event Media
-version: 1.0.0
+version: 1.1.0
 status: Approved
 owner: Apple Agent Kit
 summary: Defines the media an In-App Event needs -- the 16:9 event card and the 9:16 event details page, their image and video specifications -- and how it relates to the event badge.
@@ -23,15 +23,15 @@ references:
 depends_on:
   - knowledge.app-store-product-page.creative-assets
 related: []
-last_updated: 2026-10-15
+last_updated: 2026-12-24
 ```
 
 ## Intent
 
 This contract defines the two pieces of media every In-App Event needs, so an
 agent produces both orientations to specification. In-App Event cards are
-creative assets, so the general creative-asset rules (alpha, review) load with
-this contract through its dependency.
+creative assets, so the general creative-asset rules (review, relation to
+the app) load with this contract through its dependency.
 
 ## Scope
 
@@ -57,13 +57,13 @@ card (16:9 landscape) and the event details page (9:16 portrait)."
 
 Agents MUST build the event card at 16:9 between 1920 x 1080 and
 3840 x 2160, with any image at most 500 MB and any video at 30 or 60 fps
-and 15–30 seconds.
+and 5–30 seconds.
 
 ### Rule 3
 
 Agents MUST build the event details page media at 9:16 between 1080 x 1920
 and 2160 x 3840, with any image at most 500 MB and any video at 30 or 60 fps
-and 15–30 seconds.
+and 5–30 seconds.
 
 ### Rule 4
 
@@ -80,12 +80,12 @@ duplicate it."
 ## Non-Compliant Example
 
 -   ✗ One 16:9 image reused for both the card and the details page. (Rule 1)
--   ✗ A 10-second event card video. (Rule 2)
+-   ✗ A 3-second event card video. (Rule 2)
 
 ## Dependencies
 
--   `knowledge.app-store-product-page.creative-assets` (Rules 5 and 9 — no
-    alpha; standalone review — apply to event media.)
+-   `knowledge.app-store-product-page.creative-assets` (Rules 9 and
+    10 — standalone review; guideline 2.3.14 — apply to event media.)
 
 ## References
 

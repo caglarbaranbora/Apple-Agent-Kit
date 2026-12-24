@@ -3,7 +3,7 @@ name: app-store-product-page
 description: App Store product page assets for iPhone and iPad. Use when sizing or designing screenshots, app previews, header or search creative assets, In-App Event media or poster frames, including iPhone Duo sizes.
 id: skill.app-store-product-page.foundations
 title: App Store Product Page — Foundations
-version: 1.0.1
+version: 1.0.2
 status: Approved
 artifact_type: skill
 domain: App Store Product Page
@@ -30,7 +30,7 @@ Load only the contracts relevant to the task. All paths relative to
 -   App preview encoding and placement -> app-preview-specifications.md
 -   Product page header, search result, universal asset -> creative-assets.md
 -   In-App Event card and details media -> in-app-event-media.md
--   What no asset may show -> asset-content-restrictions.md
+-   What an asset may not show, guideline 2.3.14 included -> asset-content-restrictions.md
 -   What a header or search asset should say -> header-and-search-result-messaging.md
 -   Composing an image -> image-asset-design.md
 -   Cutting a video, poster frame, preview story -> video-asset-design.md
