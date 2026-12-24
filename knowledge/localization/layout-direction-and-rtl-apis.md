@@ -1,7 +1,7 @@
 # Layout Direction and RTL APIs
 
 Status: Approved
-Version: 1.0.2
+Version: 1.0.3
 
 ## Metadata
 
@@ -9,7 +9,7 @@ Version: 1.0.2
 id: knowledge.localization.layout-direction-and-rtl-apis
 artifact_type: knowledge
 title: Layout Direction and RTL APIs
-version: 1.0.2
+version: 1.0.3
 status: Approved
 owner: Apple Agent Kit
 summary: Defines the API layer of right-to-left support -- leading and trailing over left and right, SwiftUI's automatic mirroring and why reading layoutDirection usually means double-flipping, flipsForRightToLeftLayoutDirection as a contents-mirroring modifier rather than an RTL switch, UIKit semanticContentAttribute whose unspecified default means flip, effectiveUserInterfaceLayoutDirection which does not inherit, SF Symbols name-driven mirroring, and detecting direction through Locale.Language.characterDirection.
@@ -26,7 +26,7 @@ references:
   - https://developer.apple.com/documentation/uikit/uiview/semanticcontentattribute
   - https://developer.apple.com/documentation/uikit/uiview/effectiveuserinterfacelayoutdirection
   - https://developer.apple.com/documentation/uikit/uiimage/imageflippedforrighttoleftlayoutdirection()
-  - https://developer.apple.com/documentation/technologyoverviews/custom-sf-symbols
+  - https://developer.apple.com/documentation/technologyoverviews/creating-custom-sf-symbols
   - https://developer.apple.com/documentation/foundation/locale/language-swift.struct/characterdirection
   - https://developer.apple.com/documentation/xcode/preparing-your-interface-for-localization
   - https://developer.apple.com/videos/play/wwdc2022/10107/
@@ -35,7 +35,7 @@ related:
   - knowledge.human-interface-guidelines.right-to-left
   - knowledge.localization.locale-and-language-resolution
   - knowledge.sf-symbols.symbol-basics
-last_updated: 2026-10-05
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -83,7 +83,7 @@ Agents MUST read `effectiveUserInterfaceLayoutDirection` on the view whose immed
 
 ### Rule 6
 
-Agents MUST choose SF Symbols by directional semantics, because mirroring is automatic and driven by the symbol's name with no API to request it. Per Apple's WWDC22 session: "SF Symbols follows this naming convention throughout with icons that you may or may not want to have flip for right to left. The 'forward' and 'backward' ones flip, and the 'left' and 'right' ones don't," and "remember that 'left' and 'right' always point those directions and 'forward' and 'backward' point in different directions depending on the UI language." Per Apple's documentation on custom symbols: "Image variants adapt automatically according to the user's device language, including right-to-left writing systems." A back button therefore uses `chevron.backward`, not `chevron.left`.
+Agents MUST choose SF Symbols by directional semantics, because mirroring is automatic and driven by the symbol's name with no API to request it. Per Apple's WWDC22 session: "SF Symbols follows this naming convention throughout with icons that you may or may not want to have flip for right to left. The 'forward' and 'backward' ones flip, and the 'left' and 'right' ones don't," and "remember that 'left' and 'right' always point those directions and 'forward' and 'backward' point in different directions depending on the UI language." Per Apple's documentation on custom symbols: "Image variants adapt automatically according to a person's device language, including right-to-left writing systems." A back button therefore uses `chevron.backward`, not `chevron.left`.
 
 ### Rule 7
 
@@ -143,7 +143,7 @@ None within this domain. Cross-references `knowledge.human-interface-guidelines.
 
 - [Apple Developer — LayoutDirection](https://developer.apple.com/documentation/swiftui/layoutdirection) · [flipsForRightToLeftLayoutDirection(_:)](https://developer.apple.com/documentation/swiftui/view/flipsforrighttoleftlayoutdirection(_:))
 - [Apple Developer — UIView.semanticContentAttribute](https://developer.apple.com/documentation/uikit/uiview/semanticcontentattribute) · [UISemanticContentAttribute](https://developer.apple.com/documentation/uikit/uisemanticcontentattribute) · [effectiveUserInterfaceLayoutDirection](https://developer.apple.com/documentation/uikit/uiview/effectiveuserinterfacelayoutdirection)
-- [Apple Developer — imageFlippedForRightToLeftLayoutDirection()](https://developer.apple.com/documentation/uikit/uiimage/imageflippedforrighttoleftlayoutdirection()) · [Creating custom symbols](https://developer.apple.com/documentation/technologyoverviews/custom-sf-symbols)
+- [Apple Developer — imageFlippedForRightToLeftLayoutDirection()](https://developer.apple.com/documentation/uikit/uiimage/imageflippedforrighttoleftlayoutdirection()) · [Creating custom SF Symbols](https://developer.apple.com/documentation/technologyoverviews/creating-custom-sf-symbols)
 - [Apple Developer — Locale.Language.characterDirection](https://developer.apple.com/documentation/foundation/locale/language-swift.struct/characterdirection) · [NSLocale.LanguageDirection](https://developer.apple.com/documentation/foundation/nslocale/languagedirection)
 - [Apple Developer — Preparing your interface for localization](https://developer.apple.com/documentation/xcode/preparing-your-interface-for-localization)
 - [Apple Developer — Supporting Right-to-Left Languages (archived)](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPInternational/SupportingRight-To-LeftLanguages/SupportingRight-To-LeftLanguages.html)
