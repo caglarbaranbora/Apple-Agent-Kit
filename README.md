@@ -26,14 +26,13 @@ Claude → loads skill.human-interface-guidelines.components
 No repo-wide search, no re-reading the whole HIG. One Skill, one Knowledge Contract,
 traceable back to the Apple page that justifies each rule.
 
-## What it doesn't do (yet)
+## What's New
 
-Tier 1 (needed by nearly every app) and Tier 2 (common but not universal) are fully
-built — 30 domains, from SwiftUI and UIKit to StoreKit, WidgetKit, and App Intents.
-Tier 3 — vertical/niche frameworks like ARKit, HealthKit, GameKit, MapKit, HomeKit —
-is mostly unbuilt; only Photos and Core Location have shipped so far. If your task
-needs one of those, this kit won't have a Skill for it yet. Full build order:
-[docs/architecture/domain-map.md](docs/architecture/domain-map.md).
+- **Next release: subscriptions and four new domains.** `storekit` now covers group purchases, bundles and suites, and monthly plans with a 12-month commitment, and corrects how it reads the next renewal. New Skills: `foundation-models`, `mapkit`, `cloudkit` and `avfoundation`.
+- **2.7.0 (2026-12-24): more AI tools.** The kit also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
+- **2.6.0 (2026-12-24): age assurance and App Review.** A new `age-assurance` Skill, in time for California's January 1, 2027 change, and the App Review Guidelines revision of 2026-10-16 (Section 5 excepted).
+
+Full release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
@@ -120,20 +119,16 @@ framework areas:
 - **`app-store-review-guidelines`** — submission compliance: metadata, IAP, privacy, ratings. → [SKILL.md](skills/app-store-review-guidelines/SKILL.md)
 - **`app-store-product-page`** — screenshots, app previews, header and search creative assets. → [SKILL.md](skills/app-store-product-page/SKILL.md)
 - **`age-assurance`** — age range requests, parental consent, significant updates, consent withdrawal. → [SKILL.md](skills/age-assurance/SKILL.md)
-- **`storekit`** — StoreKit 2: purchase, entitlements, subscriptions. → [SKILL.md](skills/storekit/SKILL.md)
+- **`storekit`** — StoreKit 2: purchase, entitlements, subscriptions, group seats, bundles. → [SKILL.md](skills/storekit/SKILL.md)
 - **`widgetkit`** — declaration, timelines, interactivity, refresh. → [SKILL.md](skills/widgetkit/SKILL.md)
 - **`app-intents`** — intent authoring, entities, App Shortcuts, Siri. → [SKILL.md](skills/app-intents/SKILL.md)
+- **`foundation-models`** — on-device and Private Cloud Compute language models: availability, sessions, guided generation, tools. → [SKILL.md](skills/foundation-models/SKILL.md)
+- **`mapkit`** — maps, place search, geocoding, directions. → [SKILL.md](skills/mapkit/SKILL.md)
+- **`cloudkit`** — records, `CKSyncEngine`, SwiftData and Core Data sync. → [SKILL.md](skills/cloudkit/SKILL.md)
+- **`avfoundation`** — camera capture, audio sessions, playback. → [SKILL.md](skills/avfoundation/SKILL.md)
 
-36 Skills total, covering everything from networking and testing to StoreKit and
+40 Skills total, covering everything from networking and testing to StoreKit and
 Core Location. Full catalogue and routing tables: [skills/index.md](skills/index.md).
-
-## What's New
-
-- 2026-12-24 — **More AI tools.** The kit now also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
-- 2026-12-24 — **Age assurance landed.** A new `age-assurance` Skill covers the Declared Age Range API, parental consent for significant app updates and consent withdrawal, in time for California's January 1, 2027 change.
-- 2026-12-24 — **App Review Guidelines revision of 2026-10-16 applied (Section 5 excepted).** External payment links corrected, creative asset rules (2.3.14), hidden features (2.5.19) and AI content moderation (1.2). Also new: the age rating declarations due January 12, 2027.
-
-Only the 3 most recent entries live here — see [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 ## Contributing
 

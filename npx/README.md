@@ -33,7 +33,7 @@ https://github.com/caglarbaranbora/Apple-Agent-Kit#other-ai-tools
 
 ## What you get
 
-36 Skills across Apple's SDKs (SwiftUI, UIKit, StoreKit, WidgetKit, App
+40 Skills across Apple's SDKs (SwiftUI, UIKit, StoreKit, WidgetKit, App
 Intents, HIG, and more), each routing deterministically to small, traceable
 Knowledge Contracts sourced from Apple's own documentation — no repo-wide
 semantic search. Full pitch, an example of a Skill routing in action, and the
