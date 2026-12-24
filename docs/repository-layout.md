@@ -22,6 +22,7 @@ Not layers. Nothing depends on these at runtime.
 - `templates/`: authoring templates
 - `scripts/`: validation tooling
 - `tests/`: tests for that tooling
+- `evals/`: behavioural cases for `claude plugin eval`; not a layer, not an artifact
 - `validation/`: vertical slices and findings
 - `rfcs/`: architecture proposals
 
