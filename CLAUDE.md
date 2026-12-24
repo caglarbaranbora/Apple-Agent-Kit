@@ -125,7 +125,7 @@ do not need to match the release version.
 
 ## npm package publishing
 
-`npx apple-agent-kit` (`npx/`) is a thin installer — it runs `claude plugin marketplace add <repo>` and `claude plugin install`, pointing at this GitHub repo directly. It does not bundle References/Knowledge/Skills content. **Shipping a new domain or Skill does NOT require an npm publish** — content lands for users as soon as it's on `main`.
+`npx apple-agent-kit` (`npx/`) is a thin installer — it runs `claude plugin marketplace add <repo>` and `claude plugin install`, pointing at this GitHub repo directly. It does not bundle References/Knowledge/Skills content. **Shipping a new domain or Skill does NOT require an npm publish.** New installs get whatever is on `main`. Existing installs do not: `version` in `.claude-plugin/plugin.json` pins them until it changes, so new content reaches them only with a release version bump.
 
 Only bump `npx/package.json` version and `npm publish` when `npx/package.json` or `npx/bin/install.js` itself changes.
 
