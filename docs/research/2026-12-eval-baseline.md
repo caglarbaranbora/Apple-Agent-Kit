@@ -171,3 +171,24 @@ rating questionnaire. 24 runs, no errored runs, $1.30, run as four processes at 
 2. Shorter descriptions should cut the always-on cost. This suite can measure that.
 3. Before trimming or retiring any Contract, add harder cases: multi-rule code tasks,
    post-cutoff facts, and a smaller model.
+
+## StoreKit subscription features, four cases
+
+Run on 2026-12-24 at commit `a1bf924` with the same model and command: 24 runs, 36
+seconds, no errored runs, list-price cost $1.31.
+
+| Case | With | Without | Notes |
+|---|---|---|---|
+| `storekit-bundle-upgrade` | 3/3 | 0/3 | Without the kit no answer named `upgradedToBundle` |
+| `storekit-add-seats` | 3/3 (1/3 as run) | 0/3 | Without the kit all three used `.quantity`, which does not apply to seats |
+| `storekit-commitment-cancel` | 3/3 | 3/3 | |
+| `storekit-downgrade-next-product` | 3/3 | 3/3 | |
+
+The first grader for `storekit-add-seats` accepted only the literal `.seats(12)`. All
+three answers with the kit passed the correct total through a variable. The grader
+was widened and applied to the saved answers; the case was not run again.
+
+Every run with the kit loaded the Skill and read the expected Contract. Reading the
+answers also showed all three seat answers calling `supportsMultiSeatPurchase` on
+`product.subscription`, where it does not exist. The Contract had not said which type
+owns it; it does now.

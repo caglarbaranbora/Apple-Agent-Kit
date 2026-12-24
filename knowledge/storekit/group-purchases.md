@@ -63,15 +63,15 @@ consumables and non-renewing subscriptions.
 
 Agents MUST NOT create a separate product for groups: "a multiseat purchase uses
 the same product ID as an individual purchase." They MUST offer seats only when
-`supportsMultiSeatPurchase` is `true`. It is a setting in App Store Connect, and
-"new subscriptions allow multiseat purchases by default", so an app that does not
-want group sales has to turn it off there.
+`product.supportsMultiSeatPurchase` is `true` (on `Product`, not `subscription`).
+New subscriptions "allow multiseat purchases by default" in App Store Connect, so an
+app that does not want group sales has to turn it off there.
 
 ### Rule 3
 
-Agents MUST find group prices in the `pricingTerms` entry whose `pricingModel` is
-`seatBased(_:)`, and MUST compute the total tier by tier: "seats fill the first
-tier at its price, then the next tier, and so on." "No API calculates the total."
+Agents MUST find group prices in `product.subscription?.pricingTerms`, in the entry
+whose `pricingModel` is `seatBased(_:)`, and MUST compute the total tier by tier:
+"seats fill the first tier at its price, then the next tier, and so on."
 With 1-5 seats at $9.99 and 6-10 at $7.99, eight seats cost $73.92, not 8 × $7.99.
 Show the price per seat and the total. Seats are sold "only on an up-front billing
 plan", so do not combine `seats(_:)` with `.billingPlanType(.monthly)`.
