@@ -311,6 +311,53 @@ class TestValidateSkill(unittest.TestCase):
         errors = validate_artifact.validate_text(text, "skill")
         self.assertFalse(any("line cap" in e for e in errors))
 
+    DESCRIPTION = (
+        "description: Example skill description. Use when the task involves "
+        "example things. Triggers on example, sample, demo.\n"
+    )
+
+    def errors_for_description(self, value):
+        self.assertIn(self.DESCRIPTION, VALID_SKILL)
+        text = VALID_SKILL.replace(self.DESCRIPTION, f"description: {value}\n")
+        return validate_artifact.validate_text(text, "skill")
+
+    def test_unquoted_hash_in_description_is_rejected(self):
+        # YAML starts a comment at ` #`, so everything after it is dropped
+        # silently: tipkit shipped 283 of its 1,103 characters this way.
+        errors = self.errors_for_description("Use when writing #Rule(_:) macros.")
+        self.assertTrue(any("comment" in e for e in errors), errors)
+
+    def test_unquoted_colon_space_in_description_is_rejected(self):
+        errors = self.errors_for_description("Use when writing class Foo: XCTestCase.")
+        self.assertTrue(any("not valid YAML" in e for e in errors), errors)
+
+    def test_quoted_description_may_hold_hash_and_colon(self):
+        for quote in ("'", '"'):
+            value = f"{quote}Use when writing class Foo: Bar or #Rule.{quote}"
+            self.assertEqual(self.errors_for_description(value), [])
+
+    def test_hash_and_colon_without_the_space_are_accepted(self):
+        self.assertEqual(self.errors_for_description("Use for map(_:) and C#."), [])
+
+    def test_description_cap_is_220(self):
+        self.assertEqual(self.errors_for_description("x" * 220), [])
+        errors = self.errors_for_description("x" * 221)
+        self.assertTrue(any("221 > 220" in e for e in errors), errors)
+
+    def test_quotes_do_not_count_towards_the_cap(self):
+        self.assertEqual(self.errors_for_description('"' + "x" * 220 + '"'), [])
+
+    def test_every_skill_path_line_resolves(self):
+        # The agent resolves paths from the Skill's own directory, in a session
+        # whose working directory is somebody else's project.
+        for path in sorted(REPO_ROOT.glob("skills/*/SKILL.md")):
+            text = path.read_text()
+            if "artifact_type: entry" in text:
+                continue
+            match = re.search(r"All paths relative to\s+`?([^\s`]+/)", text)
+            self.assertIsNotNone(match, path)
+            self.assertTrue((path.parent / match.group(1)).is_dir(), path)
+
 
 VALID_REFERENCE = """# Example Domain
 

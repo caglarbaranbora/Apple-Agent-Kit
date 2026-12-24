@@ -1,15 +1,15 @@
 ---
 name: widgetkit
-description: Route WidgetKit implementation tasks to the correct Knowledge Contracts -- widget declaration and families, timeline provider and entries, widget interactivity and deep links, and timeline reloading and refresh budget. Use when conforming to Widget, WidgetBundle, or WidgetConfiguration, choosing StaticConfiguration or AppIntentConfiguration, declaring supportedFamilies or reading widgetFamily, applying containerBackground, implementing TimelineProvider (placeholder, getSnapshot, getTimeline), building a Timeline of TimelineEntry values, choosing a TimelineReloadPolicy, wiring widgetURL, Link, Button(intent:), or Toggle(_:isOn:intent:), or calling WidgetCenter.reloadTimelines/reloadAllTimelines. v1 is home-screen/Lock-Screen widgets only -- no Live Activities/ActivityKit, no watchOS complications as a distinct surface, no Control Widgets (iOS 18 Controls/ControlWidget), no StandBy-specific layout. Triggers on WidgetKit, Widget, WidgetBundle, WidgetConfiguration, StaticConfiguration, AppIntentConfiguration, supportedFamilies, widgetFamily, containerBackground, TimelineProvider, TimelineEntry, Timeline, TimelineReloadPolicy, placeholder, getSnapshot, getTimeline, widgetURL, Link, Button(intent:), WidgetCenter, reloadTimelines, reloadAllTimelines.
+description: WidgetKit rules. Use when declaring a Widget and its families, writing a TimelineProvider, adding widget buttons or deep links, or reloading timelines with WidgetCenter within the refresh budget.
 id: skill.widgetkit.foundations
 title: WidgetKit — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: WidgetKit
 routes: [knowledge.widgetkit.widget-declaration-and-families, knowledge.widgetkit.timeline-provider-and-entries, knowledge.widgetkit.widget-interactivity-and-deep-links, knowledge.widgetkit.timeline-reloading-and-refresh-budget]
 related: [knowledge.app-intents.intent-results-and-widget-hookup, knowledge.backgroundtasks.background-refresh-and-widget-timeline-hookup]
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # WidgetKit — Foundations Skill
@@ -25,7 +25,7 @@ Control Widgets, no StandBy-specific layout.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/widgetkit/.
+`../../knowledge/widgetkit/`, from this file's directory.
 
 -   Conforming to `Widget`, `WidgetBundle`, or `WidgetConfiguration`; choosing `StaticConfiguration`/`AppIntentConfiguration`; declaring `supportedFamilies` or reading `@Environment(\.widgetFamily)`; applying `.containerBackground(for: .widget)`; or the `kind` string's stability -> widget-declaration-and-families.md
 -   Implementing `TimelineProvider`'s `placeholder(in:)`, `getSnapshot(in:completion:)`, or `getTimeline(in:completion:)`; building a `Timeline` of `TimelineEntry` values; or choosing a `TimelineReloadPolicy` -> timeline-provider-and-entries.md

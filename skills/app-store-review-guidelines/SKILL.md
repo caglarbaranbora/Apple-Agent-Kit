@@ -1,9 +1,9 @@
 ---
 name: app-store-review-guidelines
-description: Route App Store submission-compliance tasks to the correct Knowledge Contracts — app completeness, demo accounts, screenshot/description accuracy, metadata age rating, other-platform references in metadata, in-app purchase requirements, external payment link restrictions, restore purchases, minimum functionality, spam/duplicate-app avoidance, permission usage strings, privacy manifest, privacy nutrition label accuracy, user-generated content moderation, developer contact information, data security, copycats and impersonation, the login-services equivalent option, third-party content licensing, Apple trademarks, and the ratings API. Use when preparing an app for App Store submission, implementing in-app purchase, writing Info.plist usage descriptions, building a PrivacyInfo.xcprivacy manifest, adding user-generated content or a social login, asking users for a rating, shipping third-party assets, or reviewing App Store metadata before submitting. Triggers on App Store review, App Review guidelines, app rejected, in-app purchase, IAP, restore purchases, demo account, screenshot requirements, app description, privacy manifest, PrivacyInfo.xcprivacy, privacy nutrition label, App Store Connect privacy, spam app, duplicate app, minimum functionality, NSUsageDescription, permission usage string, user-generated content, UGC moderation, report content, block user, support URL, contact information, guideline 1.2, guideline 4.8, Sign in with Apple requirement, social login, copycat app, impersonation, trademark, Apple emoji, requestReview, SKStoreReviewController, review prompt, rate this app, screenshots show app in use, metadata age rating, 4+ screenshots, For Kids metadata, other platform in screenshots, Android status bar screenshot.
+description: App Review compliance. Use when preparing a submission or fixing a rejection, including in-app purchase and external payment links, privacy manifest and labels, demo account, user-generated content, metadata.
 id: skill.app-store-review-guidelines.submission
 title: App Store Review Guidelines — Submission Compliance
-version: 1.1.0
+version: 1.1.1
 status: Approved
 artifact_type: skill
 domain: App Store Review Guidelines
@@ -11,7 +11,7 @@ routes: [knowledge.app-store-review-guidelines.app-completeness, knowledge.app-s
 related:
   - skill.authenticationservices.foundations
   - skill.human-interface-guidelines.foundations
-last_updated: 2026-10-15
+last_updated: 2026-12-24
 ---
 
 # App Store Review Guidelines — Submission Compliance Skill
@@ -24,7 +24,7 @@ App Store Review Guidelines Knowledge Contracts.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/app-store-review-guidelines/.
+`../../knowledge/app-store-review-guidelines/`, from this file's directory.
 
 -   Submission completeness -> app-completeness.md, demo-account.md
 -   Metadata accuracy -> screenshots-accuracy.md (2.3.3 majority in use, 2.3.4), description-accuracy.md, metadata-age-rating.md (2.3.8), other-platform-references.md (2.3.10)

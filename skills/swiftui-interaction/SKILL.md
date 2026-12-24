@@ -1,9 +1,9 @@
 ---
 name: swiftui-interaction
-description: Route SwiftUI Animation and Gesture implementation tasks to the correct Knowledge Contracts — implicit/explicit animation, timing curves, transitions, matchedGeometryEffect, the Animatable protocol, PhaseAnimator/KeyframeAnimator, tap/long-press gestures, drag gesture, magnification/rotation gestures, gesture composition, and GestureState. Use when writing or reviewing SwiftUI animation code, building custom transitions, implementing drag/pinch/rotate interactions, or combining multiple gestures on a view. This is implementation-code guidance (iOS 17+), not visual design — for when/why to animate or which gesture to use, see human-interface-guidelines. Triggers on withAnimation, .animation, AnyTransition, matchedGeometryEffect, Animatable, animatableData, PhaseAnimator, KeyframeAnimator, TapGesture, LongPressGesture, DragGesture, MagnifyGesture, RotateGesture, MagnificationGesture, RotationGesture, GestureState, simultaneously, sequenced, exclusively, highPriorityGesture, simultaneousGesture.
+description: SwiftUI animation and gestures. Use when working with withAnimation, transitions, matchedGeometryEffect, PhaseAnimator, KeyframeAnimator, or tap, drag, magnify and rotate gestures and GestureState.
 id: skill.swiftui.interaction
 title: SwiftUI — Interaction (Animation & Gestures)
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: SwiftUI
@@ -11,7 +11,7 @@ routes: [knowledge.swiftui.animation-modifiers, knowledge.swiftui.transitions, k
 related:
   - skill.swiftui.foundations
   - skill.human-interface-guidelines.foundations
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # SwiftUI — Interaction Skill
@@ -24,7 +24,7 @@ minimum required Knowledge Contracts.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/swiftui/.
+`../../knowledge/swiftui/`, from this file's directory.
 
 -   Animation start/state -> animation-modifiers.md
 -   View transitions -> transitions.md, matched-geometry-effect.md

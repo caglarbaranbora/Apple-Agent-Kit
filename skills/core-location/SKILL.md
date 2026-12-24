@@ -1,15 +1,15 @@
 ---
 name: core-location
-description: Route Core Location implementation tasks to the correct Knowledge Contracts -- authorization and usage strings, location updates and delivery, accuracy and precise location, and background monitoring with location-triggered launches. Use when reading CLAuthorizationStatus or authorizationStatus, calling requestWhenInUseAuthorization()/requestAlwaysAuthorization(), declaring NSLocationWhenInUseUsageDescription/NSLocationAlwaysAndWhenInUseUsageDescription/NSLocationTemporaryUsageDescriptionDictionary, iterating CLLocationUpdate.liveUpdates or implementing locationManager(_:didUpdateLocations:), setting desiredAccuracy or handling CLAccuracyAuthorization.reducedAccuracy, or enabling allowsBackgroundLocationUpdates, startMonitoringSignificantLocationChanges(), and CLMonitor condition monitoring. v1 is location access and delivery only -- no CLGeocoder forward/reverse geocoding, no beacon ranging, no heading or CLVisit, and no map display (that belongs to a future mapkit domain, not yet built). Triggers on Core Location, CLLocationManager, CLLocationUpdate, CLAuthorizationStatus, CLAccuracyAuthorization, CLMonitor, CLCircularGeographicCondition, desiredAccuracy, allowsBackgroundLocationUpdates, significant location change, geofence, region monitoring, location permission, precise location.
+description: Core Location rules. Use when requesting location permission, reading updates with CLLocationManager or CLLocationUpdate, handling precise versus reduced accuracy, or monitoring regions and location in the background.
 id: skill.core-location.foundations
 title: Core Location — Foundations
-version: 0.1.0
+version: 0.1.1
 status: Draft
 artifact_type: skill
 domain: Core Location
 routes: [knowledge.core-location.authorization-and-usage-strings, knowledge.core-location.location-updates-and-delivery, knowledge.core-location.accuracy-and-precise-location, knowledge.core-location.background-monitoring-and-launches]
 related: []
-last_updated: 2026-08-09
+last_updated: 2026-12-24
 ---
 
 # Core Location — Foundations Skill
@@ -26,7 +26,7 @@ beacons, not heading or visits, and not drawing a location on a map.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/core-location/.
+`../../knowledge/core-location/`, from this file's directory.
 
 -   Reading `authorizationStatus`/`CLAuthorizationStatus`; calling `requestWhenInUseAuthorization()`/`requestAlwaysAuthorization()`; handling `locationManagerDidChangeAuthorization(_:)`; or declaring `NSLocationWhenInUseUsageDescription`/`NSLocationAlwaysAndWhenInUseUsageDescription` -> authorization-and-usage-strings.md
 -   Iterating `CLLocationUpdate.liveUpdates(_:)`; calling `startUpdatingLocation()`/`stopUpdatingLocation()`; implementing `locationManager(_:didUpdateLocations:)`/`locationManager(_:didFailWithError:)`; or reading a fix's `timestamp` -> location-updates-and-delivery.md

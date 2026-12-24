@@ -1,9 +1,9 @@
 ---
 name: human-interface-guidelines-components
-description: Route Human Interface Guidelines Components/Inputs design tasks to the correct Knowledge Contracts -- lists and tables, buttons, sheets, alerts, action sheets, navigation bars, tab bars, pickers, toggles, text fields, menus, and touchscreen gestures. Use when designing or reviewing iOS/iPadOS list/table layout, button hierarchy, modal presentation (sheets/alerts/action sheets), navigation chrome, form controls, or touch gesture usage. This is design-level guidance, not implementation code -- for SwiftUI/UIKit component code see swiftui/uikit; for component label wording see style-guide. Triggers on lists and tables, buttons, sheets, alerts, action sheet, navigation bar, tab bar, pickers, toggles, text fields, menus, touchscreen gestures, HIG components.
+description: Human Interface Guidelines for components. Use when designing or reviewing lists, buttons, sheets, alerts, action sheets, navigation bars, tab bars, pickers, toggles, text fields, menus or touch gestures.
 id: skill.human-interface-guidelines.components
 title: Human Interface Guidelines — Components
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: Human Interface Guidelines
@@ -12,7 +12,7 @@ related:
   - skill.human-interface-guidelines.foundations
   - skill.human-interface-guidelines.patterns
   - skill.style-guide.writing
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # Human Interface Guidelines — Components Skill
@@ -27,7 +27,7 @@ scope is a curated subset — 11 Components topics plus 1 Inputs topic
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/human-interface-guidelines/.
+`../../knowledge/human-interface-guidelines/`, from this file's directory.
 
 -   List/table structure -> lists-and-tables.md
 -   Buttons and menu actions -> buttons.md, menus.md

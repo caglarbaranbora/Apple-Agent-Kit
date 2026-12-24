@@ -1,15 +1,15 @@
 ---
 name: usernotifications
-description: Route UserNotifications framework implementation tasks to the correct Knowledge Contracts -- authorization, local notification scheduling, remote push registration, delegate handling, actions/categories, and managing pending/delivered requests plus badge count. Use when calling UNUserNotificationCenter, requestAuthorization, UNAuthorizationOptions, getNotificationSettings, UNMutableNotificationContent, UNNotificationRequest, UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, registerForRemoteNotifications, didRegisterForRemoteNotificationsWithDeviceToken, UNUserNotificationCenterDelegate, willPresent, didReceive, UNNotificationAction, UNTextInputNotificationAction, UNNotificationCategory, setNotificationCategories, removePendingNotificationRequests, removeDeliveredNotifications, or badge count / setBadgeCount. v1 is client-side UserNotifications + UIKit push-registration API only -- no rich media extensions, critical alerts, location triggers, APNs server payloads, Live Activities, or watchOS.
+description: User Notifications rules. Use when requesting notification permission, scheduling local notifications, registering for remote push (APNs), handling taps, adding actions, or managing badges with UNUserNotificationCenter.
 id: skill.usernotifications.foundations
 title: UserNotifications — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: UserNotifications
 routes: [knowledge.usernotifications.authorization-request, knowledge.usernotifications.local-notification-scheduling, knowledge.usernotifications.remote-push-registration, knowledge.usernotifications.notification-delegate-handling, knowledge.usernotifications.notification-actions-and-categories, knowledge.usernotifications.managing-pending-delivered-and-badge]
 related: [skill.human-interface-guidelines.foundations]
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # UserNotifications — Foundations Skill
@@ -25,7 +25,7 @@ pending/delivered/badge management.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/usernotifications/.
+`../../knowledge/usernotifications/`, from this file's directory.
 
 -   Calling requestAuthorization, UNAuthorizationOptions, or getNotificationSettings -> authorization-request.md
 -   Building UNMutableNotificationContent/UNNotificationRequest or configuring a trigger -> local-notification-scheduling.md

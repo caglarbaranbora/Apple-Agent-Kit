@@ -1,15 +1,15 @@
 ---
 name: foundation
-description: Route Swift Foundation framework implementation tasks to the correct Knowledge Contracts -- date/time formatting, measurement and unit formatting, Codable encoding and custom conformance, and FileManager app sandbox directories. Use when working with DateFormatter, ISO8601DateFormatter, Date.FormatStyle, .formatted(), RelativeDateTimeFormatter, Measurement, .converted(to:), MeasurementFormatter, unitStyle, unitOptions, JSONEncoder, Codable, encode(to:), init(from:), CodingKeys, FileManager, Documents directory, Caches directory, Application Support directory, or isExcludedFromBackup. v1 is a curated, highest-usage subset of Foundation -- not an exhaustive API reference.
+description: Foundation rules. Use when formatting dates, times, measurements or units (FormatStyle, DateFormatter), writing Codable types with custom CodingKeys, or choosing FileManager sandbox directories.
 id: skill.foundation.foundations
 title: Foundation — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: Foundation
 routes: [knowledge.foundation.date-time-formatting, knowledge.foundation.measurement-and-unit-formatting, knowledge.foundation.codable-encoding-and-custom-conformance, knowledge.foundation.filemanager-app-sandbox-directories]
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # Foundation — Foundations Skill
@@ -24,7 +24,7 @@ Foundation API reference.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/foundation/.
+`../../knowledge/foundation/`, from this file's directory.
 
 -   `DateFormatter`, `ISO8601DateFormatter`, `Date.FormatStyle`,
     `.formatted()`, `RelativeDateTimeFormatter`, or formatter-reuse

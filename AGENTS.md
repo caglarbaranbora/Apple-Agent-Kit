@@ -5,13 +5,12 @@ This repository is designed for AI coding agents.
 ## Startup Procedure
 
 1. Read this file.
-2. Read README.md.
-3. Resolve the task in `skills/index.md`, the Routing Index. Match the Workflows table
+2. Resolve the task in `skills/index.md`, the Routing Index. Match the Workflows table
    first; a match names the Skills to run in order. Otherwise match the Skills table
    and select exactly one Skill.
-4. Load only the Knowledge Contracts that Skill routes to.
-5. Load each loaded Contract's own declared dependencies.
-6. Execute the task.
+3. Load only the Knowledge Contracts that Skill routes to.
+4. Load each loaded Contract's own declared dependencies.
+5. Execute the task.
 
 ## Rules
 

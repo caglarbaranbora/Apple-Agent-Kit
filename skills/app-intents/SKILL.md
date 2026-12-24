@@ -1,15 +1,15 @@
 ---
 name: app-intents
-description: Route App Intents implementation tasks to the correct Knowledge Contracts -- app intent declaration and parameters, app entities and queries, App Shortcuts and Siri phrases, and intent results. Use when conforming to AppIntent, declaring @Parameter, AppEnum, or parameterSummary, conforming to AppEntity or EntityQuery/EntityStringQuery, implementing displayRepresentation, conforming to AppShortcutsProvider or building an AppShortcut, authoring Siri phrases, or returning IntentResult/ReturnsValue/ProvidesDialog/OpensIntent from perform(). v1 is intent authoring only -- no legacy SiriKit (INIntent, NSUserActivity donation), no custom Siri vocabulary beyond basic phrase authoring, no Interactive Snippets, no Spotlight indexing of entities, no LiveActivityIntent specifics, and no wiring an already-authored intent into a widget's Button(intent:)/Toggle(_:isOn:intent:) -- that's widgetkit's job. Triggers on AppIntent, @Parameter, IntentParameter, AppEnum, ParameterSummary, AppEntity, EntityQuery, EntityStringQuery, DisplayRepresentation, AppShortcutsProvider, AppShortcut, applicationName, IntentResult, ReturnsValue, ProvidesDialog, OpensIntent, perform().
+description: App Intents rules. Use when exposing app actions or content to Siri, Shortcuts, Spotlight or interactive widgets with AppIntent, @Parameter, AppEntity, EntityQuery, AppShortcutsProvider or IntentResult.
 id: skill.app-intents.foundations
 title: App Intents — Foundations
-version: 1.0.0
+version: 1.0.1
 status: Approved
 artifact_type: skill
 domain: App Intents
 routes: [knowledge.app-intents.app-intent-declaration-and-parameters, knowledge.app-intents.app-entities-and-queries, knowledge.app-intents.app-shortcuts-and-siri-phrases, knowledge.app-intents.intent-results-and-widget-hookup]
 related: [knowledge.widgetkit.widget-interactivity-and-deep-links]
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ---
 
 # App Intents — Foundations Skill
@@ -26,7 +26,7 @@ entities, and not `LiveActivityIntent` specifics.
 ## Routing
 
 Load only the contracts relevant to the task. All paths relative to
-knowledge/app-intents/.
+`../../knowledge/app-intents/`, from this file's directory.
 
 -   Conforming to `AppIntent`; declaring `title`/`description`/`perform()`; declaring inputs with `@Parameter`/`IntentParameter`; restricting a parameter with an `AppEnum`; or implementing `parameterSummary`/`ParameterSummary` -> app-intent-declaration-and-parameters.md
 -   Conforming to `AppEntity`; providing an `EntityQuery`/`EntityStringQuery` and assigning `defaultQuery`; implementing `displayRepresentation`; or reasoning about disambiguation when a query returns multiple matches -> app-entities-and-queries.md

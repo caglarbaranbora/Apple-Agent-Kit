@@ -79,6 +79,32 @@ Totals over 36 runs per arm:
   permissions denied such searches 7 times with the kit, which cost a turn and not
   the answer.
 
+## Re-run after shortening the descriptions
+
+Same day, model, suite and command, on the branch that cuts every description to at most
+220 characters, repairs the frontmatter, writes Contract paths from the Skill's directory
+and drops `README.md` from startup. 72 runs, 95 seconds, no errored runs, $3.68. Because
+the changes were measured together, no single one can be credited with a result.
+
+| | Before | After |
+|---|---|---|
+| Always-on tokens | ~17,387 | ~3,135 |
+| Correct answers with the kit (all 12 cases) | 36/36 | 36/36 |
+| Cost with the kit, 36 runs (USD) | 3.29 | 2.47 |
+| Cost without the kit, 36 runs (USD) | 1.20 | 1.21 |
+| Cost ratio, with / without | 2.7x | 2.0x |
+| Turns with the kit | 150 | 163 |
+| `unrelated-react`, mean cost with the kit (USD) | 0.068 | 0.043 |
+| `combine` Skill invoked | 0/3 | 3/3 |
+| `localization` Skill invoked | 0/3 | 2/3 |
+| The other nine expected Skills | 27/27 | 27/27 |
+| File searches denied with the kit | 7 | 1 |
+
+- Turns rose because `combine` and `localization` now load, which adds calls to those cases.
+- The kit still changed the outcome in only one case, `product-page-duo-sizes`. This
+  change made the kit cheaper and easier to trigger, not more accurate.
+- 25 of the 36 Skills have no case here, so their triggering is untested.
+
 ## Limits
 
 - Ten of eleven positive cases score 1.0 without the kit, so they cannot show an
