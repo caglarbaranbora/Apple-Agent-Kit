@@ -129,6 +129,17 @@ do not need to match the release version.
 
 Only bump `npx/package.json` version and `npm publish` when `npx/package.json` or `npx/bin/install.js` itself changes.
 
+## Maintenance agents
+
+`.claude/agents/` holds three project agents: `apple-watcher` (finds what Apple
+changed), `contract-author` (writes one domain in the worktree it is given) and
+`contract-reviewer` (checks quotations against the live pages). The main session is
+the orchestrator: it splits the work, edits the shared files itself, runs the
+validators and asks the maintainer before pushing.
+
+Use them when two or more domains change at once. For a single-file fix, work
+directly. Never add a root `agents/` directory: it would ship to users.
+
 ## Commit conventions
 
 - One vertical slice or one fix per commit where practical.

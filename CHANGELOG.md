@@ -7,6 +7,7 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 ## [Unreleased]
 ### Added
 - **Eval suite.** 12 cases under `evals/` compare the kit with a no-plugin baseline through `claude plugin eval`. First results: `docs/research/2026-12-eval-baseline.md`.
+- **Maintenance agents.** `.claude/agents/` defines `apple-watcher`, `contract-author` and `contract-reviewer` for work on this repository. They are not part of the plugin.
 
 ### Changed
 - **Shorter Skill descriptions.** All 36 descriptions are rewritten to at most 220 characters (7,197 in total, down from about 44,000), because every description loads into every session. API names that were only in a description moved to `skills/index.md`. `skill-spec.md` (1.1.0) states the rule and `validate_artifact.py` enforces it. The always-on cost drops from ~17,400 to ~3,100 tokens, and the eval suite costs 25% less with the kit at the same score.
