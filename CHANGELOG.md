@@ -6,8 +6,10 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-24
+
 ### Added
-- **Manifests for Antigravity and Gemini CLI.** `.antigravity-plugin/plugin.json` and `gemini-extension.json` load the same `skills/` directory as Claude Code and Codex. The README also documents Copilot CLI, which reads the existing `.claude-plugin/` files, and how to update the kit in each tool. Installation was tested; model answers in these tools were not. Gemini CLI installs from the latest GitHub release, so it works from the release after 2.6.0.
+- **Manifests for Antigravity and Gemini CLI.** `.antigravity-plugin/plugin.json` and `gemini-extension.json` load the same `skills/` directory as Claude Code and Codex. The README also documents Copilot CLI, which reads the existing `.claude-plugin/` files, and how to update the kit in each tool. Installation was tested; model answers in these tools were not. Gemini CLI installs from the latest GitHub release, so it works from 2.7.0 on.
 - **`tests/test_host_manifests.py`.** Fails when the release version differs between any of the eight files that carry it.
 
 ### Fixed

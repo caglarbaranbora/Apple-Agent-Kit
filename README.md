@@ -7,7 +7,7 @@
 [![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-blue)](CHANGELOG.md)
 
 Status: Stable
-Version: 2.6.0
+Version: 2.7.0
 
 ## See it route
 
@@ -71,8 +71,8 @@ Every tool reads the same `skills/` directory; there is no separate edition per 
 | Gemini CLI | `gemini extensions install https://github.com/caglarbaranbora/Apple-Agent-Kit` | `gemini extensions update apple-agent-kit`, or add `--auto-update` when installing |
 | Copilot CLI | `copilot plugin marketplace add caglarbaranbora/Apple-Agent-Kit`, then `copilot plugin install apple-agent-kit@apple-agent-kit-marketplace` | `copilot plugin marketplace update apple-agent-kit-marketplace`, then `copilot plugin update apple-agent-kit` |
 
-- **Gemini CLI** installs from the latest GitHub release, so it needs a release newer than
-  2.6.0. It asks for consent again when an update changes a Skill.
+- **Gemini CLI** installs from the latest GitHub release, so it needs version 2.7.0
+  or later. It asks for consent again when an update changes a Skill.
 - **What was tested:** on macOS, 2026-12-24, that each tool installs all 37 Skill files and
   that every Knowledge Contract directory they point to is there. Gemini CLI was tested
   from a local copy only. Answers from the models
