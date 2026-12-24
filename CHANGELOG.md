@@ -14,6 +14,7 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 - **Startup no longer reads `README.md`.** `AGENTS.md` and the `apple-agent-kit` entry Skill go straight to `skills/index.md`.
 
 ### Fixed
+- **Redirected Apple citation in the localization domain.** Apple renamed `documentation/technologyoverviews/custom-sf-symbols` to `documentation/technologyoverviews/creating-custom-sf-symbols` ("Creating custom SF Symbols"), which failed the weekly `Links` sweep from 2026-11-23 on. `reference.apple.localization` (1.0.2) and `knowledge.localization.layout-direction-and-rtl-apis` (1.0.3) now cite the new URL, and the Contract's Rule 6 quotation follows the page's current wording ("a person's device language").
 - **Descriptions cut short or invalid in YAML.** An unquoted ` #` hid most of the `tipkit` and `swiftdata` descriptions, and an unquoted `: ` made the `combine` and `testing` frontmatter invalid. The validator now rejects both.
 
 ## [2.5.1] - 2026-10-20
