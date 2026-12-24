@@ -74,9 +74,9 @@ Every tool reads the same `skills/` directory; there is no separate edition per 
 - **Gemini CLI** installs from the latest GitHub release, so it needs version 2.7.0
   or later. It asks for consent again when an update changes a Skill.
 - **What was tested:** on macOS, 2026-12-24, that each tool installs all 37 Skill files and
-  that every Knowledge Contract directory they point to is there. Gemini CLI was tested
-  from a local copy only. Answers from the models
-  behind Antigravity, Gemini CLI and Copilot CLI were not evaluated.
+  that every Knowledge Contract directory they point to is there. Antigravity, Gemini CLI and
+  Copilot CLI were tested with 2.7.0 from GitHub, Codex CLI from a local copy. Answers from
+  the models behind Antigravity, Gemini CLI and Copilot CLI were not evaluated.
 - **Do not use `npx skills add`** or copy single folders out of `skills/`. A Skill reads its
   rules from `knowledge/` next to it, so a copy without that directory loads but has no rules.
 
