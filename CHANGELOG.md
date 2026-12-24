@@ -6,6 +6,9 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 
 ## [Unreleased]
 
+### Added
+- **README: how to install in OpenCode and Cursor.** Both read a clone in `~/.agents/skills/`. OpenCode was tested; Cursor was not, because it needs an account.
+
 ## [2.7.0] - 2026-12-24
 
 ### Added

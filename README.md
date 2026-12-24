@@ -70,13 +70,20 @@ Every tool reads the same `skills/` directory; there is no separate edition per 
 | Antigravity CLI | `agy plugin install https://github.com/caglarbaranbora/Apple-Agent-Kit` | Run the install command again |
 | Gemini CLI | `gemini extensions install https://github.com/caglarbaranbora/Apple-Agent-Kit` | `gemini extensions update apple-agent-kit`, or add `--auto-update` when installing |
 | Copilot CLI | `copilot plugin marketplace add caglarbaranbora/Apple-Agent-Kit`, then `copilot plugin install apple-agent-kit@apple-agent-kit-marketplace` | `copilot plugin marketplace update apple-agent-kit-marketplace`, then `copilot plugin update apple-agent-kit` |
+| OpenCode, Cursor | `git clone https://github.com/caglarbaranbora/Apple-Agent-Kit ~/.agents/skills/apple-agent-kit` | `git -C ~/.agents/skills/apple-agent-kit pull` |
 
 - **Gemini CLI** installs from the latest GitHub release, so it needs version 2.7.0
   or later. It asks for consent again when an update changes a Skill.
+- **OpenCode and Cursor** need a real clone in that folder, not a symlink: Cursor CLI does not
+  search the subdirectories of a linked folder. Codex, Gemini CLI and Copilot CLI read
+  `~/.agents/skills/` too, so do not also install the plugin there, or Skills load twice.
 - **What was tested:** on macOS, 2026-12-24, that each tool installs all 37 Skill files and
   that every Knowledge Contract directory they point to is there. Antigravity, Gemini CLI and
-  Copilot CLI were tested with 2.7.0 from GitHub, Codex CLI from a local copy. Answers from
-  the models behind Antigravity, Gemini CLI and Copilot CLI were not evaluated.
+  Copilot CLI were tested with 2.7.0 from GitHub, Codex CLI and OpenCode from a local copy.
+  Cursor was not run, because it needs an account; its steps follow its documentation and CLI
+  code. Answers from
+  the models behind Antigravity, Gemini CLI, Copilot CLI, OpenCode and Cursor were not
+  evaluated.
 - **Do not use `npx skills add`** or copy single folders out of `skills/`. A Skill reads its
   rules from `knowledge/` next to it, so a copy without that directory loads but has no rules.
 
