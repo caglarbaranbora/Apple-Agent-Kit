@@ -29,6 +29,8 @@ Not layers. Nothing depends on these at runtime.
 ## Plugin Packaging
 
 - `.claude-plugin/`: plugin and marketplace manifests
+- `.codex-plugin/`, `.antigravity-plugin/`, `gemini-extension.json`: manifests for other
+  AI tools, all loading the same `skills/`
 - `npx/`: the thin installer published to npm
 - `skills/apple-agent-kit/SKILL.md`: the `entry` artifact — the plugin entry point
   Claude Code discovers first
