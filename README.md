@@ -7,7 +7,7 @@
 [![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-blue)](CHANGELOG.md)
 
 Status: Stable
-Version: 2.8.0
+Version: 2.9.0
 
 ## See it route
 
@@ -28,7 +28,7 @@ traceable back to the Apple page that justifies each rule.
 
 ## What's New
 
-- **Next release: facts newer than the model.** Siri AI Developer Preview (`app-intents`), in-person parental approval (`age-assurance`), App Replacement (`xcode`) and Live Activities in Mac apps (`widgetkit`). Each was chosen because a model without the kit got it wrong.
+- **2.9.0 (2026-12-25): facts newer than the model.** Siri AI Developer Preview (`app-intents`), in-person parental approval (`age-assurance`), App Replacement (`xcode`) and Live Activities in Mac apps (`widgetkit`). Each was chosen because a model without the kit got it wrong.
 - **2.8.0 (2026-12-25): subscriptions and four new domains.** `storekit` now covers group purchases, bundles and suites, and monthly plans with a 12-month commitment, and corrects how it reads the next renewal. New Skills: `foundation-models`, `mapkit`, `cloudkit` and `avfoundation`.
 - **2.7.0 (2026-12-24): more AI tools.** The kit also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
 

@@ -6,6 +6,8 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-25
+
 ### Added
 - **Five Contracts for facts a model did not know.** Before writing, 27 questions on nine topics were asked without the kit; only topics the model missed were written. No new Skill.
   - `app-intents`: `siri-ai-tool-intents` and `siri-ai-preview-availability` for the Siri AI Developer Preview (27.3). Adding one tool intent makes an app's App Shortcuts unavailable to Siri. The preview may change.
@@ -13,6 +15,10 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
   - `xcode`: `app-replacement`, for moving users to a new app with a new bundle ID (iOS 27.2).
   - `widgetkit`: `live-activities-on-mac`, for native Mac apps (macOS 27.3).
 - **Seven eval cases** for these Contracts.
+
+### Fixed
+- `significant-update-consent` said that consent comes only from `responses(for:)`. From iOS 27.0 an approval in person comes back as the result of the call.
+- The `add-widget` Workflow and the `widgetkit` scope said that Live Activities are not covered at all.
 
 ## [2.8.0] - 2026-12-25
 
