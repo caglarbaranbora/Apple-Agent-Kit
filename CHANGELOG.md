@@ -6,9 +6,11 @@ The project uses a single version number (`README.md` and `npx/package.json` sha
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-25
+
 ### Added
 - **StoreKit: the 2026 subscription features.** Four Contracts: `group-purchases` (seats, tier totals, invitations), `group-access-and-seat-changes` (invited members, organization assignees, refunds), `subscription-bundles-and-suites`, and `monthly-commitment-plans` (12-month commitment). Four eval cases. Retention messaging is excluded; scope: ADR-0004.
-- **Four new domains**, chosen because many apps need them, each with a Reference, a Skill, Contracts and two eval cases (not run yet):
+- **Four new domains**, chosen because many apps need them, each with a Reference, a Skill, Contracts and two eval cases:
   - `foundation-models`: availability, sessions and the context window, guided generation, tool calling, errors in 26 and 27.
   - `mapkit`: maps in SwiftUI and UIKit, place search and Place IDs, geocoding, directions.
   - `cloudkit`: containers and schema, record operations, `CKSyncEngine`, SwiftData and Core Data sync, sharing.

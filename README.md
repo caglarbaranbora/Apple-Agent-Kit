@@ -7,7 +7,7 @@
 [![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-blue)](CHANGELOG.md)
 
 Status: Stable
-Version: 2.7.0
+Version: 2.8.0
 
 ## See it route
 
@@ -28,7 +28,7 @@ traceable back to the Apple page that justifies each rule.
 
 ## What's New
 
-- **Next release: subscriptions and four new domains.** `storekit` now covers group purchases, bundles and suites, and monthly plans with a 12-month commitment, and corrects how it reads the next renewal. New Skills: `foundation-models`, `mapkit`, `cloudkit` and `avfoundation`.
+- **2.8.0 (2026-12-25): subscriptions and four new domains.** `storekit` now covers group purchases, bundles and suites, and monthly plans with a 12-month commitment, and corrects how it reads the next renewal. New Skills: `foundation-models`, `mapkit`, `cloudkit` and `avfoundation`.
 - **2.7.0 (2026-12-24): more AI tools.** The kit also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
 - **2.6.0 (2026-12-24): age assurance and App Review.** A new `age-assurance` Skill, in time for California's January 1, 2027 change, and the App Review Guidelines revision of 2026-10-16 (Section 5 excepted).
 
