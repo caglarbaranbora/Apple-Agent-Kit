@@ -222,3 +222,55 @@ processes, four at a time: 48 runs, 81 seconds, no errored runs, list-price cost
   case was not run again after that change.
 - The always-on cost is now ~3,601 tokens for 41 Skills, up from ~3,135 for 36:
   `age-assurance` and these four were added.
+
+## Asking first: 27 questions without the kit
+
+On 2026-12-25, before writing any new content, Sonnet 5.6 was asked three questions on each
+of nine topics, twice each, with an empty plugin and no web access: 54 runs, 75 seconds, no
+errored runs, list-price cost $2.24. The answer key, with a quotation from Apple for each
+question, was written before the runs. The answers were graded by reading them. A question
+counts as missed if either run missed it.
+
+| Topic | Missed | Decision |
+|---|---|---|
+| App Replacement | 3/3 | Written |
+| Siri AI Developer Preview | 3/3 | Written, with the maintainer's approval, as it may change |
+| `PermissionFlow` (PermissionKit, 27.0) | 3/3 | Written |
+| Age assurance, support page of 2026-12-23 | 2/3 | Already in `age-assurance` |
+| Live Activities | 1/3 | One Contract: native Mac apps from 27.3 |
+| Touch on Mac | 1/3 | Not written: no suitable domain for one fact |
+| HealthKit | 1/3 | Not written: no suitable domain for one fact |
+| Speech | 0/3 | Not written |
+| GameKit | 0/3 | Not written |
+
+- The rule was fixed before the runs: write a topic at two or three misses, add one Contract
+  to an existing domain at one, skip it at none.
+- The model mostly said that it did not know. The confident errors were that iOS has no
+  feature like App Replacement and that a native Mac app cannot start a Live Activity.
+- A framework being new is not enough: the model knew the 2026 Speech and most of the
+  2026 HealthKit additions.
+
+### The same questions with the new Contracts
+
+Seven of the missed questions became eval cases. They were run on 2026-12-25 with Sonnet
+5.6, three times each, with the kit only: 21 runs, 44 seconds, no errored runs, list-price
+cost $1.56. The "without" column applies the same graders to the saved answers of the first
+run, so the two arms were not run together.
+
+| Case | With | Without (first run) | Cost per run with the kit (USD) |
+|---|---|---|---|
+| `app-replacement-new-bundle-id` | 3/3 | 0/2 | 0.066 |
+| `app-replacement-entitlement` | 3/3 | 0/2 | 0.068 |
+| `siri-ai-app-store-build` | 3/3 | 0/2 | 0.074 |
+| `siri-ai-app-shortcuts` | 3/3 | 0/2 | 0.077 |
+| `permission-in-person` | 3/3 | 0/2 | 0.091 |
+| `permission-result` | 3/3 | 0/2 | 0.072 |
+| `live-activity-native-mac` | 3/3 | 0/2 | 0.074 |
+
+- The expected Skill and Contract loaded in all 21 runs. All 21 answers were also read, and
+  none contradicted its Contract.
+- The graders were written from the same facts as the Contracts, so this shows that the
+  Contracts are found and followed. It does not show that they are correct: that rests on the
+  review against Apple's pages.
+- Not tried on a device: Siri AI, App Replacement, in-person approval, or a Live Activity on
+  a Mac.

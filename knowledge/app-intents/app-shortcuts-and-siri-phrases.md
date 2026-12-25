@@ -1,6 +1,6 @@
 # App Shortcuts and Siri Phrases
 
-Status: Approved Version: 1.0.1
+Status: Approved Version: 1.0.2
 
 ## Metadata
 
@@ -8,7 +8,7 @@ Status: Approved Version: 1.0.1
 id: knowledge.app-intents.app-shortcuts-and-siri-phrases
 artifact_type: knowledge
 title: App Shortcuts and Siri Phrases
-version: 1.0.1
+version: 1.0.2
 status: Approved
 owner: Apple Agent Kit
 summary: Defines the AppShortcutsProvider protocol's appShortcuts static property, the AppShortcut struct (phrase, shortTitle, systemImageName), phrase-authoring rules (must include applicationName, must be unambiguous, up to 10 per app), the one-AppShortcutsProvider-per-app constraint, and updateAppShortcutParameters().
@@ -26,8 +26,9 @@ references:
   - https://developer.apple.com/design/human-interface-guidelines/app-shortcuts
 depends_on:
   - knowledge.app-intents.app-intent-declaration-and-parameters
-related: []
-last_updated: 2026-08-23
+related:
+  - knowledge.app-intents.siri-ai-tool-intents
+last_updated: 2026-12-25
 ```
 
 ## Intent
@@ -50,6 +51,7 @@ This contract defines how an AI coding agent publishes an already-declared `AppI
 -   Declaring the underlying `AppIntent`, its parameters, or `perform()` — see `app-intent-declaration-and-parameters`
 -   `AppEntity`/`EntityQuery` that a shortcut's intent may reference — see `app-entities-and-queries`
 -   Legacy `SiriKit` donation-based intents (`INIntent`, `NSUserActivity` donation) — superseded by App Intents
+-   Siri AI Developer Preview (27.3): adding any tool intent makes the app's App Shortcuts unavailable to Siri; keep them for Spotlight and the Action button — see `siri-ai-tool-intents`
 
 ## Rules
 

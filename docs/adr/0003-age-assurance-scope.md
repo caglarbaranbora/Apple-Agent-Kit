@@ -1,7 +1,7 @@
 # ADR-0003: Age Assurance Domain Scope
 
 Status: Approved
-Version: 1.0.0
+Version: 1.1.0
 
 ## Metadata
 
@@ -9,11 +9,11 @@ Version: 1.0.0
 id: adr.0003
 artifact_type: adr
 title: Age Assurance Domain Scope
-version: 1.0.0
+version: 1.1.0
 status: Approved
 domain: Age Assurance
 related: []
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 ```
 
 ## Context
@@ -54,3 +54,7 @@ rules only.
 - 2026-12-24: initial scope recorded; 5 Knowledge Contracts and
   `skill.age-assurance.foundations` shipped. The iOS 27.0 additions to
   PermissionKit and `AgeRangeService` (such as `PermissionFlow`) are not covered.
+- 2026-12-25: `PermissionFlow` and `PermissionResult` are now covered by
+  `in-person-approval-and-results`, because a model without the kit missed all
+  three questions about them. The iOS 27.0 additions to `AgeRangeService` other
+  than `declinedOnboarding` are still not covered.

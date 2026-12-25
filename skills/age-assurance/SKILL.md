@@ -3,13 +3,13 @@ name: age-assurance
 description: Age assurance rules. Use when requesting an age range with Declared Age Range (requestAgeRange, AgeRangeService), or handling a PermissionKit significant update, parental consent, or RESCIND_CONSENT.
 id: skill.age-assurance.foundations
 title: Age Assurance — Foundations
-version: 1.0.0
+version: 1.1.0
 status: Approved
 artifact_type: skill
 domain: Age Assurance
-routes: [knowledge.age-assurance.age-range-request, knowledge.age-assurance.age-range-declaration, knowledge.age-assurance.regional-obligations, knowledge.age-assurance.significant-update-consent, knowledge.age-assurance.consent-revocation-and-testing]
+routes: [knowledge.age-assurance.age-range-request, knowledge.age-assurance.age-range-declaration, knowledge.age-assurance.regional-obligations, knowledge.age-assurance.significant-update-consent, knowledge.age-assurance.in-person-approval-and-results, knowledge.age-assurance.consent-revocation-and-testing]
 related: [skill.app-store-review-guidelines.submission, skill.storekit.foundations]
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 ---
 
 # Age Assurance — Foundations Skill
@@ -30,6 +30,7 @@ Load only the contracts relevant to the task. All paths relative to
 -   Reading ageRangeDeclaration, handling confirmed or the deprecated cases (paymentChecked, governmentIDChecked) -> age-range-declaration.md
 -   Finding out whether a person or region needs age features, Texas or California, macOS, version requirements -> regional-obligations.md
 -   Shipping a significant app change, asking a parent for consent, showing an adult acknowledgment -> significant-update-consent.md
+-   Approving on the child's own device (approveInPerson, Screen Time passcode), choosing a PermissionFlow, reading a PermissionResult -> in-person-approval-and-results.md
 -   Handling RESCIND_CONSENT, testing age scenarios or revocation in Sandbox -> consent-revocation-and-testing.md
 
 Never load more than the contracts relevant to the specific question.

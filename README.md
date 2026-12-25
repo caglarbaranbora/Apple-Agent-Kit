@@ -7,7 +7,7 @@
 [![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-blue)](CHANGELOG.md)
 
 Status: Stable
-Version: 2.8.0
+Version: 2.9.0
 
 ## See it route
 
@@ -28,9 +28,9 @@ traceable back to the Apple page that justifies each rule.
 
 ## What's New
 
+- **2.9.0 (2026-12-25): facts newer than the model.** Siri AI Developer Preview (`app-intents`), in-person parental approval (`age-assurance`), App Replacement (`xcode`) and Live Activities in Mac apps (`widgetkit`). Each was chosen because a model without the kit got it wrong.
 - **2.8.0 (2026-12-25): subscriptions and four new domains.** `storekit` now covers group purchases, bundles and suites, and monthly plans with a 12-month commitment, and corrects how it reads the next renewal. New Skills: `foundation-models`, `mapkit`, `cloudkit` and `avfoundation`.
 - **2.7.0 (2026-12-24): more AI tools.** The kit also installs into Antigravity, Gemini CLI and Copilot CLI. See [Other AI tools](#other-ai-tools).
-- **2.6.0 (2026-12-24): age assurance and App Review.** A new `age-assurance` Skill, in time for California's January 1, 2027 change, and the App Review Guidelines revision of 2026-10-16 (Section 5 excepted).
 
 Full release history: [CHANGELOG.md](CHANGELOG.md).
 
@@ -120,8 +120,8 @@ framework areas:
 - **`app-store-product-page`** — screenshots, app previews, header and search creative assets. → [SKILL.md](skills/app-store-product-page/SKILL.md)
 - **`age-assurance`** — age range requests, parental consent, significant updates, consent withdrawal. → [SKILL.md](skills/age-assurance/SKILL.md)
 - **`storekit`** — StoreKit 2: purchase, entitlements, subscriptions, group seats, bundles. → [SKILL.md](skills/storekit/SKILL.md)
-- **`widgetkit`** — declaration, timelines, interactivity, refresh. → [SKILL.md](skills/widgetkit/SKILL.md)
-- **`app-intents`** — intent authoring, entities, App Shortcuts, Siri. → [SKILL.md](skills/app-intents/SKILL.md)
+- **`widgetkit`** — declaration, timelines, interactivity, refresh, Live Activities in Mac apps. → [SKILL.md](skills/widgetkit/SKILL.md)
+- **`app-intents`** — intent authoring, entities, App Shortcuts, Siri and Siri AI. → [SKILL.md](skills/app-intents/SKILL.md)
 - **`foundation-models`** — on-device and Private Cloud Compute language models: availability, sessions, guided generation, tools. → [SKILL.md](skills/foundation-models/SKILL.md)
 - **`mapkit`** — maps, place search, geocoding, directions. → [SKILL.md](skills/mapkit/SKILL.md)
 - **`cloudkit`** — records, `CKSyncEngine`, SwiftData and Core Data sync. → [SKILL.md](skills/cloudkit/SKILL.md)

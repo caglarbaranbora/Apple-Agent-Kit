@@ -1,6 +1,6 @@
 # Widget Declaration and Families
 
-Status: Approved Version: 1.0.0
+Status: Approved Version: 1.0.1
 
 ## Metadata
 
@@ -8,7 +8,7 @@ Status: Approved Version: 1.0.0
 id: knowledge.widgetkit.widget-declaration-and-families
 artifact_type: knowledge
 title: Widget Declaration and Families
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Defines declaring a widget via the Widget protocol and a WidgetConfiguration, bundling multiple widgets with WidgetBundle, declaring supportedFamilies and adapting per widgetFamily, the containerBackground(for:) requirement, and kind-string stability.
@@ -30,7 +30,7 @@ references:
 depends_on: []
 related:
   - knowledge.widgetkit.timeline-provider-and-entries
-last_updated: 2026-08-08
+last_updated: 2026-12-25
 ```
 
 ## Intent
@@ -52,7 +52,7 @@ This contract defines how an AI coding agent declares a single widget's type and
 -   `TimelineProvider` implementation and `TimelineEntry` shape — see `timeline-provider-and-entries`
 -   `widgetURL`/`Link`/`Button(intent:)`/`Toggle(_:isOn:intent:)` interactivity — see `widget-interactivity-and-deep-links`
 -   `WidgetCenter` reloads and the refresh budget — see `timeline-reloading-and-refresh-budget`
--   Live Activities (`ActivityKit`), watchOS complications, Control Widgets, StandBy — out of v1 scope; `AppIntent` authoring for `AppIntentConfiguration` — owned by the `app-intents` domain
+-   Native Live Activities in a Mac app — see `live-activities-on-mac`; other Live Activities (`ActivityKit`) topics, watchOS complications, Control Widgets, StandBy — out of v1 scope; `AppIntent` authoring for `AppIntentConfiguration` — owned by the `app-intents` domain
 
 ## Rules
 
