@@ -222,3 +222,30 @@ processes, four at a time: 48 runs, 81 seconds, no errored runs, list-price cost
   case was not run again after that change.
 - The always-on cost is now ~3,601 tokens for 41 Skills, up from ~3,135 for 36:
   `age-assurance` and these four were added.
+
+## Asking first: 27 questions without the kit
+
+On 2026-12-25, before writing any new content, Sonnet 5.6 was asked three questions on each
+of nine topics, twice each, with an empty plugin and no web access: 54 runs, 75 seconds, no
+errored runs, list-price cost $2.24. The answer key, with a quotation from Apple for each
+question, was written before the runs. The answers were graded by reading them. A question
+counts as missed if either run missed it.
+
+| Topic | Missed | Decision |
+|---|---|---|
+| App Replacement | 3/3 | Written |
+| Siri AI Developer Preview | 3/3 | Written, with the maintainer's approval, as it may change |
+| `PermissionFlow` (PermissionKit, 27.0) | 3/3 | Written |
+| Age assurance, support page of 2026-12-23 | 2/3 | Already in `age-assurance` |
+| Live Activities | 1/3 | One Contract: native Mac apps from 27.3 |
+| Touch on Mac | 1/3 | Not written: no suitable domain for one fact |
+| HealthKit | 1/3 | Not written: no suitable domain for one fact |
+| Speech | 0/3 | Not written |
+| GameKit | 0/3 | Not written |
+
+- The rule was fixed before the runs: write a topic at two or three misses, add one Contract
+  to an existing domain at one, skip it at none.
+- The model mostly said that it did not know. The confident errors were that iOS has no
+  feature like App Replacement and that a native Mac app cannot start a Live Activity.
+- A framework being new is not enough: the model knew the 2026 Speech and most of the
+  2026 HealthKit additions.

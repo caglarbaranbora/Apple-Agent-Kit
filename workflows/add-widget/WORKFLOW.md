@@ -1,7 +1,7 @@
 # Add Widget
 
 Status: Approved
-Version: 1.0.0
+Version: 1.0.1
 
 ## Metadata
 
@@ -9,7 +9,7 @@ Version: 1.0.0
 id: workflow.add-widget
 artifact_type: workflow
 title: Add Widget
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Composes the widget surface, its user-configurable and interactive intents, and the background work that keeps its timeline fresh.
@@ -18,7 +18,7 @@ skills:
   - skill.app-intents.foundations
   - skill.backgroundtasks.foundations
 related: []
-last_updated: 2026-08-08
+last_updated: 2026-12-25
 ```
 
 ## Purpose
@@ -37,7 +37,8 @@ boundaries — this Workflow states the order in which they are applied.
 
 ### Excluded
 
-- Live Activities and ActivityKit — not built
+- Live Activities and ActivityKit — not part of this Workflow; a Mac app's own Live
+  Activity is covered by `skill.widgetkit.foundations`
 - The host app's own UI — `skill.swiftui.foundations` or `skill.uikit.foundations`
 - Push-driven widget reloads — `skill.usernotifications.foundations`
 

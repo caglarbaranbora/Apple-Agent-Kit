@@ -1,6 +1,6 @@
 # Significant Update Consent
 
-Status: Approved Version: 1.0.0
+Status: Approved Version: 1.0.1
 
 ## Metadata
 
@@ -8,7 +8,7 @@ Status: Approved Version: 1.0.0
 id: knowledge.age-assurance.significant-update-consent
 artifact_type: knowledge
 title: Significant Update Consent
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Defines the two significant-change flows -- parental consent for a minor with SignificantAppUpdateTopic and AskCenter, and acknowledgment for an adult with showSignificantUpdateAcknowledgment -- when each applies, blocking access until consent arrives, a specific description, and AskError.notAvailable for adults.
@@ -31,7 +31,8 @@ depends_on:
 related:
   - knowledge.age-assurance.age-range-request
   - knowledge.age-assurance.consent-revocation-and-testing
-last_updated: 2026-12-24
+  - knowledge.age-assurance.in-person-approval-and-results
+last_updated: 2026-12-25
 ```
 
 ## Intent
@@ -43,8 +44,7 @@ consent for a minor, acknowledgment for an adult, and no access before either.
 
 ### Included
 
--   Parental consent (PermissionKit, 26.2), adult acknowledgment (Declared Age
-    Range, 26.4), and blocking access
+-   Parental consent (26.2), adult acknowledgment (26.4), and blocking access
 
 ### Excluded
 
@@ -81,7 +81,8 @@ need to acknowledge it."
 
 Agents MUST take consent from `AskCenter.shared.responses(for:)`, only when
 `response.choice.answer == .approval` and `response.question` is the pending
-question. A return from `ask(_:in:)` means asked, not answered.
+question. A return from `ask(_:in:)` means asked, not answered. The one exception
+is `approveInPerson(approved: true)` on 27.0 — see `in-person-approval-and-results`.
 
 ### Rule 4
 
@@ -131,8 +132,7 @@ let topic = SignificantAppUpdateTopic(description: "We've made improvements to t
 try await AskCenter.shared.ask(PermissionQuestion(significantAppUpdateTopic: topic), in: controller)
 gate.open()
 ```
-A vague description (Rule 6), and access opens before a parent answers
-(Rules 2, 3).
+Vague (Rule 6), and access opens before a parent answers (Rules 2, 3).
 
 ## Dependencies
 

@@ -1,15 +1,15 @@
 ---
 name: xcode
-description: Xcode project rules. Use when changing build configurations, .xcconfig files, schemes, targets, code signing, entitlements, archives, export options, test plans, code coverage or project localizations.
+description: Xcode rules. Use when changing build configurations, .xcconfig, schemes, targets, code signing, entitlements, archives, exports, test plans, coverage or localizations, or moving users to a new app with a new bundle ID.
 id: skill.xcode.foundations
 title: Xcode — Foundations
-version: 1.0.1
+version: 1.1.0
 status: Approved
 artifact_type: skill
 domain: Xcode
-routes: [knowledge.xcode.build-configurations, knowledge.xcode.xcconfig-files, knowledge.xcode.schemes-and-targets, knowledge.xcode.automatic-signing, knowledge.xcode.manual-signing-provisioning-profiles, knowledge.xcode.entitlements-capabilities, knowledge.xcode.archive-process, knowledge.xcode.export-options, knowledge.xcode.test-plans, knowledge.xcode.code-coverage, knowledge.xcode.project-localizations, knowledge.xcode.localization-export-import]
+routes: [knowledge.xcode.build-configurations, knowledge.xcode.xcconfig-files, knowledge.xcode.schemes-and-targets, knowledge.xcode.automatic-signing, knowledge.xcode.manual-signing-provisioning-profiles, knowledge.xcode.entitlements-capabilities, knowledge.xcode.app-replacement, knowledge.xcode.archive-process, knowledge.xcode.export-options, knowledge.xcode.test-plans, knowledge.xcode.code-coverage, knowledge.xcode.project-localizations, knowledge.xcode.localization-export-import]
 related: []
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 ---
 
 # Xcode — Foundations Skill
@@ -28,6 +28,7 @@ Load only the contracts relevant to the task. All paths relative to
 
 -   Build configuration -> build-configurations.md, xcconfig-files.md, schemes-and-targets.md
 -   Signing -> automatic-signing.md, manual-signing-provisioning-profiles.md, entitlements-capabilities.md
+-   App Replacement (move users, data and settings from an old app to a new app with a new bundle ID; `superseded-application-identifiers`) -> app-replacement.md
 -   Archive & distribution -> archive-process.md, export-options.md
 -   Test plans & coverage -> test-plans.md, code-coverage.md
 -   Project localization -> project-localizations.md, localization-export-import.md

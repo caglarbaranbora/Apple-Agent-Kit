@@ -1,7 +1,7 @@
 # Xcode
 
 Status: Approved
-Version: 1.0.0
+Version: 1.1.0
 
 ## Metadata
 
@@ -9,12 +9,12 @@ Version: 1.0.0
 id: reference.apple.xcode
 artifact_type: reference
 title: Xcode
-version: 1.0.0
+version: 1.1.0
 status: Approved
 owner: Apple Agent Kit
-summary: Reference index for Apple's Xcode project-configuration documentation, scoped to this domain — build settings, schemes, signing, archiving and export, test plans and coverage, and project localization.
+summary: Reference index for Apple's Xcode project-configuration documentation, scoped to this domain — build settings, schemes, signing, archiving and export, App Replacement, test plans and coverage, and project localization.
 domain: Xcode
-last_updated: 2026-08-08
+last_updated: 2026-12-25
 ```
 
 ## Source
@@ -34,6 +34,8 @@ https://developer.apple.com/documentation/xcode/exporting-localizations
 https://developer.apple.com/documentation/xcode/importing-localizations
 https://developer.apple.com/documentation/xcode/editing-xliff-and-string-catalog-files
 https://developer.apple.com/documentation/bundleresources/entitlements
+https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.superseded-application-identifiers
+https://developer.apple.com/news/migrate-users-with-app-replacement
 https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles
 https://help.apple.com/xcode/mac/current/en.lproj/dev745c5c974.html
 https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html
@@ -50,7 +52,8 @@ https://help.apple.com/xcode/mac/current/en.lproj/devff5ececf8.html
 Reference index for Apple's Xcode project-configuration documentation,
 scoped to this domain: build configurations and `.xcconfig` files,
 schemes and targets, automatic and manual code signing,
-entitlements/capabilities, the archive-to-export workflow, test plans and
+entitlements/capabilities, App Replacement (moving users to a new app
+with a new bundle ID), the archive-to-export workflow, test plans and
 code coverage, and adding and round-tripping project localizations.
 
 `xcodebuild` command-line usage, CI signing automation (fastlane,
@@ -68,6 +71,7 @@ it, and it is not covered by the CI exclusion above.
 - Automatic signing
 - Manual signing & provisioning profiles
 - Entitlements & capabilities
+- App Replacement
 - Archive process
 - Export options
 - Test plans
@@ -83,6 +87,7 @@ it, and it is not covered by the CI exclusion above.
 - knowledge/xcode/automatic-signing.md ([[knowledge/xcode/automatic-signing]])
 - knowledge/xcode/manual-signing-provisioning-profiles.md ([[knowledge/xcode/manual-signing-provisioning-profiles]])
 - knowledge/xcode/entitlements-capabilities.md ([[knowledge/xcode/entitlements-capabilities]])
+- knowledge/xcode/app-replacement.md ([[knowledge/xcode/app-replacement]])
 - knowledge/xcode/archive-process.md ([[knowledge/xcode/archive-process]])
 - knowledge/xcode/export-options.md ([[knowledge/xcode/export-options]])
 - knowledge/xcode/test-plans.md ([[knowledge/xcode/test-plans]])
