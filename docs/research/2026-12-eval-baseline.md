@@ -249,3 +249,28 @@ counts as missed if either run missed it.
   feature like App Replacement and that a native Mac app cannot start a Live Activity.
 - A framework being new is not enough: the model knew the 2026 Speech and most of the
   2026 HealthKit additions.
+
+### The same questions with the new Contracts
+
+Seven of the missed questions became eval cases. They were run on 2026-12-25 with Sonnet
+5.6, three times each, with the kit only: 21 runs, 44 seconds, no errored runs, list-price
+cost $1.56. The "without" column applies the same graders to the saved answers of the first
+run, so the two arms were not run together.
+
+| Case | With | Without (first run) | Cost per run with the kit (USD) |
+|---|---|---|---|
+| `app-replacement-new-bundle-id` | 3/3 | 0/2 | 0.066 |
+| `app-replacement-entitlement` | 3/3 | 0/2 | 0.068 |
+| `siri-ai-app-store-build` | 3/3 | 0/2 | 0.074 |
+| `siri-ai-app-shortcuts` | 3/3 | 0/2 | 0.077 |
+| `permission-in-person` | 3/3 | 0/2 | 0.091 |
+| `permission-result` | 3/3 | 0/2 | 0.072 |
+| `live-activity-native-mac` | 3/3 | 0/2 | 0.074 |
+
+- The expected Skill and Contract loaded in all 21 runs. All 21 answers were also read, and
+  none contradicted its Contract.
+- The graders were written from the same facts as the Contracts, so this shows that the
+  Contracts are found and followed. It does not show that they are correct: that rests on the
+  review against Apple's pages.
+- Not tried on a device: Siri AI, App Replacement, in-person approval, or a Live Activity on
+  a Mac.
