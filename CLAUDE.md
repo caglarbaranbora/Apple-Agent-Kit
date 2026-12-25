@@ -105,7 +105,7 @@ release, not from `main`, so every version bump needs a GitHub release too.
 Every new domain or Skill (and any material change to an existing one) must update `README.md`:
 
 - `## Skills` section: one bullet per Skill, name + one-line description only — no examples, no routing tables, no v1-scope caveats. Format: `- **`name`** — one-line description. → [SKILL.md](skills/name/SKILL.md)`. Routing tables and example invocations belong in the Skill's own `SKILL.md` (and `skills/index.md`), not in `README.md` — this section is a table of contents, not documentation.
-- `## What's New`: add one line at the top describing what shipped and when (`YYYY-MM-DD — <what shipped>`), **then trim the section to its 3 most recent bullets** — drop the oldest bullet(s) past 3 regardless of date. The full history already lives in `CHANGELOG.md`; `README.md`'s What's New is a preview, not an archive.
+- `## What's New`: the section sits right after the routing example. Add one line at the top describing what shipped, as `**<version> (YYYY-MM-DD): <what shipped>.**`; until the version is released write `**Next release: …**` and replace it in the release commit. **Then trim the section to its 3 most recent bullets** — drop the oldest bullet(s) past 3 regardless of date. The full history already lives in `CHANGELOG.md`; `README.md`'s What's New is a preview, not an archive.
 
 Do this in the same PR/commit that ships the domain or Skill — not as a follow-up.
 

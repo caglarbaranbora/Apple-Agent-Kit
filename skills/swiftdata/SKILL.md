@@ -3,7 +3,7 @@ name: swiftdata
 description: 'SwiftData rules. Use when defining @Model classes, configuring ModelContainer, inserting, saving or importing with ModelContext, querying with @Query, #Predicate or FetchDescriptor, or setting delete rules.'
 id: skill.swiftdata.foundations
 title: SwiftData — Foundations
-version: 1.0.1
+version: 1.0.2
 status: Approved
 artifact_type: skill
 domain: SwiftData
@@ -41,8 +41,8 @@ Never load more than the contracts relevant to the specific question.
 
 Stop and report if the requested topic has no matching Knowledge
 Contract in knowledge/swiftdata/ — do not guess or fall back to general
-knowledge. CloudKit sync integration (`ModelConfiguration(cloudKitDatabase:)`)
-is out of scope entirely -- not built as a contract here. Schema migration
+knowledge. CloudKit sync (`ModelConfiguration(cloudKitDatabase:)`) is
+owned by `cloudkit`. Schema migration
 (`SchemaMigrationPlan`, `VersionedSchema`, lightweight vs. custom migration)
 is out of scope entirely -- not yet built. Core Data interop or migration
 (`NSManagedObjectContext`, `NSFetchRequest`) belongs to a separate Core

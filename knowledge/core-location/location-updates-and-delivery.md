@@ -1,6 +1,6 @@
 # Location Updates and Delivery
 
-Status: Draft Version: 0.1.0
+Status: Draft Version: 0.1.1
 
 ## Metadata
 
@@ -8,7 +8,7 @@ Status: Draft Version: 0.1.0
 id: knowledge.core-location.location-updates-and-delivery
 artifact_type: knowledge
 title: Location Updates and Delivery
-version: 0.1.0
+version: 0.1.1
 status: Draft
 owner: Apple Agent Kit
 summary: Defines choosing one delivery mechanism -- the CLLocationUpdate.liveUpdates async sequence or the CLLocationManagerDelegate pair -- and starting, reading, and stopping location updates without mixing the two.
@@ -29,7 +29,7 @@ references:
 depends_on:
   - knowledge.core-location.authorization-and-usage-strings
 related: []
-last_updated: 2026-08-09
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -51,7 +51,8 @@ This contract defines how an AI coding agent receives location from Core Locatio
 -   Obtaining authorization in the first place, and the status values themselves — see `authorization-and-usage-strings`
 -   `desiredAccuracy` and what a reduced-accuracy grant does to delivery — see `accuracy-and-precise-location`
 -   Continuing delivery while the app is backgrounded or terminated, the `UIBackgroundModes` `location` value, and significant-change or condition monitoring — see `background-monitoring-and-launches`
--   `CLGeocoder`, heading (`CLHeading`), and visits (`CLVisit`), which are out of this domain's v1 scope entirely
+-   `CLGeocoder` and geocoding — owned by `mapkit`, see `knowledge.mapkit.geocoding-and-addresses`
+-   Heading (`CLHeading`) and visits (`CLVisit`), which are out of this domain's v1 scope entirely
 
 ## Rules
 

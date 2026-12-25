@@ -1,7 +1,7 @@
 # Persistent Container Setup
 
 Status: Approved
-Version: 1.0.0
+Version: 1.0.1
 
 ## Metadata
 
@@ -9,7 +9,7 @@ Version: 1.0.0
 id: knowledge.core-data.persistent-container-setup
 artifact_type: knowledge
 title: Persistent Container Setup
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Defines standing up a Core Data stack with NSPersistentContainer -- constructing it with init(name:), loading stores with loadPersistentStores(completionHandler:) and handling its error, reading the main-queue viewContext, and configuring an individual store via NSPersistentStoreDescription/persistentStoreDescriptions before loading.
@@ -31,7 +31,7 @@ depends_on:
   - knowledge.core-data.model-definition
 related:
   - knowledge.core-data.managed-object-context-crud
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -51,7 +51,7 @@ This contract governs creating a Core Data stack for entities defined per `model
 ### Excluded
 
 - CRUD once a context exists — see `managed-object-context-crud`
-- `NSPersistentCloudKitContainer`/CloudKit sync — out of scope for v1
+- `NSPersistentCloudKitContainer`/CloudKit sync — owned by `cloudkit`
 - Lightweight/mapping-model migration — out of scope for v1
 - `NSFetchRequest`/fetching — see `fetching-with-nsfetchrequest`
 

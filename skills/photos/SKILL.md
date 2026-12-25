@@ -3,12 +3,12 @@ name: photos
 description: Photos and PhotosUI rules. Use when picking photos with PhotosPicker or PHPicker, requesting full or limited library access, fetching PHAsset, loading images with PHImageManager, or saving to the library.
 id: skill.photos.foundations
 title: Photos — Foundations
-version: 0.1.1
+version: 0.1.2
 status: Draft
 artifact_type: skill
 domain: Photos
 routes: [knowledge.photos.picker-and-selection-results, knowledge.photos.authorization-and-access-levels, knowledge.photos.limited-library, knowledge.photos.asset-fetching, knowledge.photos.image-requests, knowledge.photos.saving-to-the-library]
-related: []
+related: [skill.avfoundation.foundations]
 last_updated: 2026-12-24
 ---
 
@@ -51,9 +51,8 @@ knowledge. Photo and video editing (`PHContentEditingInput`,
 `PHContentEditingOutput`, adjustment data, Photo Editing extensions),
 `PHLivePhotoView`, `AVAsset` export from a `PHAsset`, and
 `PHAssetResource`-level resource copying are out of scope entirely (see
-docs/architecture/domain-map.md). Capturing a new photo from the camera
-is AVFoundation's and has no Skill yet — report that rather than
-answering.
+docs/architecture/domain-map.md). Capturing a new photo or video from
+the camera is owned by `avfoundation`.
 
 A photo's recorded capture place is this domain's, not `core-location`'s,
 even though `PHAsset.location` is typed as a `CLLocation`:

@@ -1,7 +1,7 @@
 # Model Definition
 
 Status: Approved
-Version: 1.0.0
+Version: 1.0.1
 
 ## Metadata
 
@@ -9,7 +9,7 @@ Version: 1.0.0
 id: knowledge.swiftdata.model-definition
 artifact_type: knowledge
 title: Model Definition
-version: 1.0.0
+version: 1.0.1
 status: Approved
 owner: Apple Agent Kit
 summary: Defines turning a Swift class into a persistent SwiftData model with the @Model macro, customizing individual properties with @Attribute (e.g. .unique) and @Relationship (inverse:), excluding a property from persistence with @Transient, and the auto-synthesized conformances and structural constraints (class, not struct; noncomputed stored properties only) that follow.
@@ -30,7 +30,7 @@ references:
 depends_on: []
 related:
   - knowledge.swiftdata.relationships-and-cascade-delete
-last_updated: 2026-08-08
+last_updated: 2026-12-24
 ```
 
 ## Intent
@@ -52,7 +52,8 @@ This contract governs turning a Swift class into a SwiftData-managed model and c
 - `deleteRule:` semantics (`.cascade`/`.nullify`/`.deny`/`.noAction`) and referential-integrity consequences — see `relationships-and-cascade-delete`
 - `ModelContainer`/`ModelConfiguration` setup — see `model-container-setup`
 - `#Index`/`#Unique` freestanding macros beyond the basic `@Attribute(.unique)` case — out of scope for v1
-- CloudKit sync, schema versioning/migration (`SchemaMigrationPlan`, `VersionedSchema`) — out of scope for v1
+- CloudKit sync and the model limits it adds — owned by `cloudkit`
+- Schema versioning/migration (`SchemaMigrationPlan`, `VersionedSchema`) — out of scope for v1
 
 ## Rules
 

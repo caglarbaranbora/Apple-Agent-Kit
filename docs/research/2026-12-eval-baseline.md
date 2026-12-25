@@ -171,3 +171,54 @@ rating questionnaire. 24 runs, no errored runs, $1.30, run as four processes at 
 2. Shorter descriptions should cut the always-on cost. This suite can measure that.
 3. Before trimming or retiring any Contract, add harder cases: multi-rule code tasks,
    post-cutoff facts, and a smaller model.
+
+## StoreKit subscription features, four cases
+
+Run on 2026-12-24 at commit `a1bf924` with the same model and command: 24 runs, 36
+seconds, no errored runs, list-price cost $1.31.
+
+| Case | With | Without | Notes |
+|---|---|---|---|
+| `storekit-bundle-upgrade` | 3/3 | 0/3 | Without the kit no answer named `upgradedToBundle` |
+| `storekit-add-seats` | 3/3 (1/3 as run) | 0/3 | Without the kit all three used `.quantity`, which does not apply to seats |
+| `storekit-commitment-cancel` | 3/3 | 3/3 | |
+| `storekit-downgrade-next-product` | 3/3 | 3/3 | |
+
+The first grader for `storekit-add-seats` accepted only the literal `.seats(12)`. All
+three answers with the kit passed the correct total through a variable. The grader
+was widened and applied to the saved answers; the case was not run again.
+
+Every run with the kit loaded the Skill and read the expected Contract. Reading the
+answers also showed all three seat answers calling `supportsMultiSeatPurchase` on
+`product.subscription`, where it does not exist. The Contract had not said which type
+owns it; it does now.
+
+## Four new domains, eight cases
+
+Run on 2026-12-25 at commit `1361ead` with the same model and settings, as eight
+processes, four at a time: 48 runs, 81 seconds, no errored runs, list-price cost $2.77.
+
+| Case | With | Without | Cost per run, with / without (USD) |
+|---|---|---|---|
+| `cloudkit-sync-engine-batch-size` | 3/3 | 0/3 | 0.075 / 0.056 |
+| `cloudkit-zone-deletion-reason` | 3/3 | 3/3 | 0.080 / 0.043 |
+| `foundation-models-xcode27-errors` | 3/3 | 3/3 | 0.073 / 0.046 |
+| `foundation-models-pcc-crash` | 3/3 | 3/3 | 0.069 / 0.041 |
+| `avfoundation-ios27-interruptions` | 3/3 | 3/3 | 0.076 / 0.047 |
+| `avfoundation-player-observation` | 3/3 | 3/3 | 0.067 / 0.032 |
+| `mapkit-save-favorites` | 3/3 | 3/3 | 0.077 / 0.040 |
+| `mapkit-search-inside-region` | 3/3 | 3/3 | 0.070 / 0.032 |
+
+- The expected Skill and Contract loaded in all 24 runs with the kit.
+- The kit changed the outcome in one case. Without it, all three answers gave 400 records,
+  the limit for direct CloudKit operations, and not the 250 that applies to a
+  `CKSyncEngine` batch.
+- In the other seven the model already knew the answer, at a little over half the cost. The model
+  knows iOS 26 and 27 better than expected when these cases were written. For
+  `avfoundation-ios27-interruptions` it named the right notifications from memory but
+  said it could not confirm them.
+- All three interruption answers with the kit said that the reference did not give the
+  `userInfo` key of the resumption notification. The `audio-session` Contract now does. The
+  case was not run again after that change.
+- The always-on cost is now ~3,601 tokens for 41 Skills, up from ~3,135 for 36:
+  `age-assurance` and these four were added.

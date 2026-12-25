@@ -3,12 +3,12 @@ name: core-location
 description: Core Location rules. Use when requesting location permission, reading updates with CLLocationManager or CLLocationUpdate, handling precise versus reduced accuracy, or monitoring regions and location in the background.
 id: skill.core-location.foundations
 title: Core Location — Foundations
-version: 0.1.1
+version: 0.1.2
 status: Draft
 artifact_type: skill
 domain: Core Location
 routes: [knowledge.core-location.authorization-and-usage-strings, knowledge.core-location.location-updates-and-delivery, knowledge.core-location.accuracy-and-precise-location, knowledge.core-location.background-monitoring-and-launches]
-related: []
+related: [skill.mapkit.foundations]
 last_updated: 2026-12-24
 ---
 
@@ -20,8 +20,8 @@ Route Core Location implementation tasks to the minimum required Core
 Location Knowledge Contracts. v1 scope is obtaining location access and
 receiving location: authorization levels and their Information Property
 List keys, the two delivery mechanisms, requested versus granted
-accuracy, and running outside the foreground — not geocoding, not
-beacons, not heading or visits, and not drawing a location on a map.
+accuracy, and running outside the foreground — not beacons, and not
+heading or visits.
 
 ## Routing
 
@@ -43,16 +43,15 @@ pre-permission screen and what it says, route to
 
 Stop and report if the requested topic has no matching Knowledge
 Contract in knowledge/core-location/ — do not guess or fall back to
-general knowledge. `CLGeocoder` forward and reverse geocoding, beacon
+general knowledge. Beacon
 ranging (`CLBeacon`, `CLBeaconIdentityCondition`), heading
 (`CLHeading`), visit monitoring (`CLVisit`), and `LocationButton` are
 out of scope entirely (see docs/architecture/domain-map.md). The
 deprecated `startMonitoring(for:)` region API is not covered; condition
 monitoring is `CLMonitor`'s.
 
-Displaying a location on a map belongs to a future map-rendering
-domain, not yet built — report that boundary explicitly rather than
-answering from general knowledge.
+Displaying a location on a map, and forward or reverse geocoding
+(including the deprecated `CLGeocoder`), are owned by `mapkit`.
 
 Where a *photo* was taken is not this domain's question, even though the
 value it returns is a `CLLocation`. A task about a photo's recorded capture
