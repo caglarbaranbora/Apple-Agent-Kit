@@ -132,8 +132,8 @@ func observeSession(pause: () -> Void) async {
     }
 }
 ```
-A second task does the same for `resumptionRecommendationNotification`; iOS 26 and
-earlier use `interruptionNotification`. (Rules 3, 4)
+A second task for `resumptionRecommendationNotification` casts `note.userInfo?[AVAudioSession.resumptionContextKey]`
+to `AVAudioSession.ResumptionContext` and checks `recommendation == .shouldResume`. (Rules 3, 4)
 
 ## Non-Compliant Example
 
